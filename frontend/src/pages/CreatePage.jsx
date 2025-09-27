@@ -43,6 +43,18 @@ export default function CreatePage() {
     previewElement.style.pointerEvents = 'auto'; // cliquable si besoin
     previewElement.style.zIndex = '9999'; // devant tout
 
+    // 2. Rendre visible mais hors écran
+    // previewElement.style.position = 'absolute';
+    // previewElement.style.top = '-10000px';
+    // previewElement.style.left = '0';
+    // previewElement.style.width = '360px';
+    // previewElement.style.height = '640px';
+    // previewElement.style.pointerEvents = 'none';
+    // previewElement.style.overflow = 'hidden';
+
+    // 3. Attendre que le rendu DOM soit prêt
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
     // 2. Capturer et télécharger l’image
     try {
       const img = previewElement.querySelector('img');

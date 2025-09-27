@@ -1,29 +1,12 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toPng } from 'html-to-image';
+import download from 'downloadjs';
+import { useRef } from 'react';
 import './createPage.css';
 
-// partage TSS {chapitre, versets, jour liturgique, date, texte de l'evangile, partage personnel, image, l'auteur}
-
 export default function CreatePage() {
-  // const [newSharing, setNewSharing] = useState({
-  //   name: '',
-  //   sentence: '',
-  //   sharingText: '',
-  //   image: '',
-  // });
   const navigate = useNavigate();
-
-  // function handleAddSharing(formData) {
-  //   const newData = {
-  //     name: formData.get('name'),
-  //     sentence: formData.get('sentence'),
-  //     sharingText: formData.get('sharingText'),
-  //     image: formData.get('image'),
-  //   };
-
-  //   // setNewSharing(newData);
-  //   sendToApi(newData);
-  // }
+  const previewRef = useRef(null); // Pour capturer la carte
 
   async function handleAddSharing(event) {
     event.preventDefault();
@@ -36,9 +19,30 @@ export default function CreatePage() {
       image: formData.get('image'),
     };
 
+    // 1. Générer une carte temporaire invisible dans le DOM
+    const previewElement = createPreviewElement(newData);
+    document.body.appendChild(previewElement); // ajouter au DOM
+
+    // 2. Capturer et télécharger l’image
+    try {
+      const dataUrl = await toPng(previewElement, {
+        width: 1080,
+        height: 1920,
+        quality: 1,
+        cacheBust: true,
+      });
+      download(dataUrl, `${newData.name}-story.png`);
+    } catch (err) {
+      console.error('Erreur lors de la génération de l’image :', err);
+    }
+
+    // 3. Nettoyer le DOM (supprimer la carte temporaire)
+    document.body.removeChild(previewElement);
+
+    // 4. Envoyer vers l’API
     const success = await sendToApi(newData);
     if (success) {
-      navigate('/'); // redirection page d'accueil
+      navigate('/');
     }
   }
 
@@ -49,11 +53,8 @@ export default function CreatePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      // console.log(data);
 
-      if (!res.ok) {
-        throw new Error("Échec de l'envoi vers l'API");
-      }
+      if (!res.ok) throw new Error("Échec de l'envoi vers l'API");
 
       return res.json();
     } catch (error) {
@@ -61,9 +62,38 @@ export default function CreatePage() {
     }
   }
 
+  // Fonction pour créer une carte temporaire à capturer
+  function createPreviewElement(data) {
+    const container = document.createElement('div');
+    container.style.position = 'fixed';
+    container.style.top = '-10000px'; // caché
+    container.style.width = '360px';
+    container.style.height = '640px';
+    container.style.padding = '12px';
+    container.style.background = '#fff';
+    container.style.boxSizing = 'border-box';
+    container.style.display = 'flex';
+    container.style.flexDirection = 'column';
+    container.style.fontFamily = 'Arial, sans-serif';
+
+    container.innerHTML = `
+      <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
+      <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
+        <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
+          ${data.sentence}
+        </div>
+      </div>
+      <p style="font-size: 0.8rem; margin: 8px 0;">${data.sharingText}</p>
+      <p style="font-size: 0.85rem; font-weight: bold;">${data.name}</p>
+    `;
+
+    return container;
+  }
+
   return (
     <section className="createpage-container">
-      <h1>Create new Sharing</h1>
+      <h1>Create new Sharing "BRANCH_1"</h1>
       <section className="new-sharing-container">
         <form onSubmit={handleAddSharing}>
           <label htmlFor="nameId">Anarana:</label>
@@ -85,10 +115,10 @@ export default function CreatePage() {
             placeholder="..."
           />
 
-          <label htmlFor="imagId">Sary:</label>
-          <input type="text" id="iamgeId" name="image" />
+          <label htmlFor="imageId">Sary:</label>
+          <input type="text" id="imageId" name="image" />
 
-          <button>Add Sharing</button>
+          <button type="submit">Add Sharing</button>
         </form>
       </section>
     </section>

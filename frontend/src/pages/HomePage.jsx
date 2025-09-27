@@ -1,25 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './homePage.css';
-import mockSharings from '../../mock/mocksharing';
+// import mockSharings from '../../mock/mocksharing';
 
 export default function HomePage() {
-  const [sharings, setSharings] = useState(mockSharings);
+  const [sharings, setSharings] = useState([]);
 
-  // async function fetchSharings() {
-  //   try {
-  //     const res = await fetch('http://localhost:5000/api/sharings');
-  //     const response = await res.json();
-  //     console.log(response.data);
-  //     setSharings(response.data);
-  //   } catch (error) {
-  //     console.error('Erreur: ', error.message);
-  //   }
-  // }
+  async function fetchSharings() {
+    try {
+      const res = await fetch('http://localhost:5000/api/sharings');
+      const response = await res.json();
+      console.log(response.data);
+      setSharings(response.data);
+    } catch (error) {
+      console.error('Erreur: ', error.message);
+    }
+  }
 
-  // useEffect(() => {
-  //   fetchSharings();
-  // }, []);
+  useEffect(() => {
+    fetchSharings();
+  }, []);
 
   async function deleteSharing(id) {
     try {
@@ -36,13 +36,13 @@ export default function HomePage() {
     }
   }
 
-  // async function updateSharing(id) {
-  //   const res = await fetch(`http://localhost:5000/api/sharings/${id}`, {
-  //     method: 'PUT',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(ed),
-  //   });
-  // }
+  async function updateSharing(id) {
+    const res = await fetch(`http://localhost:5000/api/sharings/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ed),
+    });
+  }
 
   const sharingList = sharings.map((share, index) => {
     return (

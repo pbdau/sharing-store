@@ -16,7 +16,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors()); // ! à changer en production !
 
-app.use(express.json()); // aloow us to accept JSON data in the req.body
+app.use(express.json({ limit: '15mb' })); // aloow us to accept JSON data in the req.body
+app.use(express.urlencoded({ limit: '15mb', extended: true }));
 
 app.use('/api/sharings', sharingRoutes); // accès à toutes les routes
 

@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import html2canvas from 'html2canvas';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
 import { useRef, useState } from 'react';
@@ -355,20 +356,39 @@ export default function CreatePage() {
 
     // 5. Capturer l’image
     let dataUrl;
-    try {
-      dataUrl = await toPng(previewElement, {
-        cacheBust: true,
-        backgroundColor: '#fff',
-      });
-      console.log('✅ Image PNG générée', dataUrl);
+    // try {
+    //   dataUrl = await toPng(previewElement, {
+    //     cacheBust: true,
+    //     backgroundColor: '#fff',
+    //   });
+    //   console.log('✅ Image PNG générée', dataUrl);
 
-      // Pour test
+    //   // Pour test
+    //   const imgWindow = window.open('');
+    //   imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
+    //   download(dataUrl, `${newData.name}-story.png`);
+    // } catch (err) {
+    //   console.error('Erreur lors de la génération de l’image :', err);
+    // }
+
+    // ... dans handleAddSharing, après avoir ajouté previewElement au DOM et attendu un peu
+
+    try {
+      const canvas = await html2canvas(previewElement, {
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        scale: 2, // optionnel pour meilleure qualité
+      });
+      const dataUrl = canvas.toDataURL('image/png');
+      console.log('✅ Image (html2canvas) générée', dataUrl);
+
       const imgWindow = window.open('');
       imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
 
       download(dataUrl, `${newData.name}-story.png`);
     } catch (err) {
-      console.error('Erreur lors de la génération de l’image :', err);
+      console.error('Erreur html2canvas:', err);
     }
 
     // 6. Nettoyage DOM
@@ -418,7 +438,7 @@ export default function CreatePage() {
     container.innerHTML = `
     <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
     <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
-      <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+      <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: fill;" />
       <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
         ${data.sentence}
       </div>

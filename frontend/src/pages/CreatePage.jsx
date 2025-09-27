@@ -25,6 +25,24 @@ export default function CreatePage() {
 
     // 2. Capturer et télécharger l’image
     try {
+      const img = previewElement.querySelector('img');
+      await new Promise((resolve, reject) => {
+        if (!img) {
+          console.error("Aucune image trouvée dans l'élément");
+          reject();
+        }
+
+        if (img.complete && img.naturalHeight !== 0) {
+          resolve();
+        } else {
+          img.onload = resolve;
+          img.onerror = () => {
+            console.error("Erreur de chargement de l'image");
+            reject();
+          };
+        }
+      });
+
       const dataUrl = await toPng(previewElement, {
         width: 1080,
         height: 1920,

@@ -1,12 +1,26 @@
 import { useNavigate } from 'react-router-dom';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import './createPage.css';
 
 export default function CreatePage() {
   const navigate = useNavigate();
   const previewRef = useRef(null); // Pour capturer la carte
+  const [imageDataUrl, setImageDataUrl] = useState('');
+
+  function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      // ✅ Quand l’image est chargée, cette fonction est appelée
+      reader.onloadend = () => {
+        console.log('Image chargée ✅', reader.result); // ✅ Vérifie que le base64 est bien généré
+        setImageDataUrl(reader.result); // ✅ On stocke le base64 dans le state
+      };
+      reader.readAsDataURL(file);
+    }
+  }
 
   async function handleAddSharing(event) {
     event.preventDefault();
@@ -16,7 +30,7 @@ export default function CreatePage() {
       name: formData.get('name'),
       sentence: formData.get('sentence'),
       sharingText: formData.get('sharingText'),
-      image: formData.get('image'),
+      image: imageDataUrl, // image en base64 !
     };
 
     // 1. Générer une carte temporaire invisible dans le DOM
@@ -42,6 +56,8 @@ export default function CreatePage() {
           };
         }
       });
+
+      await new Promise((r) => setTimeout(r, 100)); // ✅ délai visuel
 
       const dataUrl = await toPng(previewElement, {
         width: 1080,
@@ -134,7 +150,13 @@ export default function CreatePage() {
           />
 
           <label htmlFor="imageId">Sary:</label>
-          <input type="text" id="imageId" name="image" />
+          <input
+            type="file"
+            id="imageId"
+            name="image"
+            accept="image/*"
+            onChange={(e) => handleImageUpload(e)}
+          />
 
           <button type="submit">Add Sharing</button>
         </form>

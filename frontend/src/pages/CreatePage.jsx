@@ -46,6 +46,17 @@ export default function CreatePage() {
           reject();
         }
 
+        img.onload = () => {
+          console.log("✅ Image dans l'élément temporaire chargée");
+          // On attend encore un peu après le onload
+          setTimeout(resolve, 500); // 500ms minimum
+        };
+
+        img.onerror = () => {
+          console.error("Erreur de chargement de l'image");
+          reject();
+        };
+
         if (img.complete && img.naturalHeight !== 0) {
           resolve();
         } else {
@@ -57,7 +68,10 @@ export default function CreatePage() {
         }
       });
 
-      await new Promise((r) => setTimeout(r, 100)); // ✅ délai visuel
+      await new Promise((r) => setTimeout(r, 500)); // ✅ délai visuel
+
+      console.log("Contenu de l'élément preview juste avant toPng:");
+      console.log(previewElement.outerHTML);
 
       const dataUrl = await toPng(previewElement, {
         width: 1080,
@@ -65,6 +79,13 @@ export default function CreatePage() {
         quality: 1,
         cacheBust: true,
       });
+
+      console.log('Image PNG générée 🎨', dataUrl);
+
+      // Pour test : afficher l’image dans une popup
+      const imgWindow = window.open('');
+      imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
       download(dataUrl, `${newData.name}-story.png`);
     } catch (err) {
       console.error('Erreur lors de la génération de l’image :', err);
@@ -104,7 +125,7 @@ export default function CreatePage() {
     container.style.width = '360px';
     container.style.height = '640px';
     container.style.padding = '12px';
-    container.style.background = '#fff';
+    container.style.background = '#ffffff';
     container.style.boxSizing = 'border-box';
     container.style.display = 'flex';
     container.style.flexDirection = 'column';

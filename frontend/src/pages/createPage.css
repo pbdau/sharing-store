@@ -1,0 +1,84 @@
+.createpage-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background-color: #faf7f0; /* Ivoire clair */
+  border: 1px solid #d8caa6; /* Beige doux */
+  border-radius: 10px;
+  box-shadow: none; /* plus de brillance */
+  font-family: 'EB Garamond', serif; /* Typo manuscrite simple */
+  color: #3b2f2f; /* Encre manuscrite */
+}
+
+.createpage-container > h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #3b2f2f;
+  margin-bottom: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.new-sharing-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.new-sharing-container label {
+  margin-top: 15px;
+  font-weight: 500;
+  color: #5e4a1a;
+  font-size: 1rem;
+}
+
+.new-sharing-container input[type='text'],
+.new-sharing-container textarea {
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1.2px solid #d8caa6;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: 'EB Garamond', serif;
+  background-color: #faf7f0;
+  color: #3b2f2f;
+  transition: border-color 0.3s ease;
+}
+
+.new-sharing-container input[type='text']:focus,
+.new-sharing-container textarea:focus {
+  border-color: #5e4a1a;
+  outline: none;
+  box-shadow: 0 0 3px #5e4a1a55;
+}
+
+.new-sharing-container button {
+  margin-top: 25px;
+  padding: 10px;
+  background-color: #5e4a1a; /* Brun sacré */
+  color: #faf7f0;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'EB Garamond', serif;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.new-sharing-container button:hover {
+  background-color: #3b2f2f; /* Encre foncée */
+  color: #f8f5ec;
+}
+
+.createpage-container::before {
+  content: '✝';
+  display: block;
+  font-size: 3rem;
+  color: #5e4a1a;
+  text-align: center;
+  margin-bottom: 10px;
+  user-select: none;
+}

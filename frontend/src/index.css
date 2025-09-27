@@ -1,0 +1,20 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cardo&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* font-family: 'Hanken Grotesk', Arial, sans-serif; */
+  /* font-family: 'Press Start 2P', cursive; */
+  /* font-family: 'Cardo', serif; */
+  font-family: cursive, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

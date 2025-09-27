@@ -37,6 +37,12 @@ export default function CreatePage() {
     const previewElement = createPreviewElement(newData);
     document.body.appendChild(previewElement); // ajouter au DOM
 
+    // 🔍 DEBUG: rendre visible temporairement pour voir si l'élément est correct
+    previewElement.style.border = '5px solid red'; // encadré rouge
+    previewElement.style.opacity = '1'; // visible
+    previewElement.style.pointerEvents = 'auto'; // cliquable si besoin
+    previewElement.style.zIndex = '9999'; // devant tout
+
     // 2. Capturer et télécharger l’image
     try {
       const img = previewElement.querySelector('img');
@@ -74,8 +80,8 @@ export default function CreatePage() {
       console.log(previewElement.outerHTML);
 
       const dataUrl = await toPng(previewElement, {
-        width: 1080,
-        height: 1920,
+        width: 360,
+        height: 640,
         quality: 1,
         cacheBust: true,
       });
@@ -117,11 +123,11 @@ export default function CreatePage() {
     }
   }
 
-  // Fonction pour créer une carte temporaire à capturer
   function createPreviewElement(data) {
     const container = document.createElement('div');
     container.style.position = 'fixed';
-    container.style.top = '-10000px'; // caché
+    container.style.top = '0';
+    container.style.left = '0';
     container.style.width = '360px';
     container.style.height = '640px';
     container.style.padding = '12px';
@@ -130,18 +136,21 @@ export default function CreatePage() {
     container.style.display = 'flex';
     container.style.flexDirection = 'column';
     container.style.fontFamily = 'Arial, sans-serif';
+    container.style.opacity = '0'; // invisible mais visible pour le rendu
+    container.style.pointerEvents = 'none';
+    container.style.zIndex = '-1';
 
     container.innerHTML = `
-      <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
-      <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
-        <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: cover;" />
-        <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
-          ${data.sentence}
-        </div>
+    <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
+    <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
+      <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+      <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
+        ${data.sentence}
       </div>
-      <p style="font-size: 0.8rem; margin: 8px 0;">${data.sharingText}</p>
-      <p style="font-size: 0.85rem; font-weight: bold;">${data.name}</p>
-    `;
+    </div>
+    <p style="font-size: 0.8rem; margin: 8px 0;">${data.sharingText}</p>
+    <p style="font-size: 0.85rem; font-weight: bold;">${data.name}</p>
+  `;
 
     return container;
   }

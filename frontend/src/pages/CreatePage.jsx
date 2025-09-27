@@ -418,34 +418,134 @@ export default function CreatePage() {
     }
   }
 
+  // function createPreviewElement(data) {
+  //   const container = document.createElement('div');
+  //   container.style.position = 'fixed';
+  //   container.style.top = '0';
+  //   container.style.left = '0';
+  //   container.style.width = '360px';
+  //   container.style.height = '640px';
+  //   container.style.padding = '12px';
+  //   container.style.background = '#ffffff';
+  //   container.style.boxSizing = 'border-box';
+  //   container.style.display = 'flex';
+  //   container.style.flexDirection = 'column';
+  //   container.style.fontFamily = 'Arial, sans-serif';
+  //   container.style.opacity = '0'; // invisible mais visible pour le rendu
+  //   container.style.pointerEvents = 'none';
+  //   container.style.zIndex = '-1';
+
+  //   container.innerHTML = `
+  //   <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
+  //   <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
+  //     <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: fill;" />
+  //     <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
+  //       ${data.sentence}
+  //     </div>
+  //   </div>
+  //   <p style="font-size: 0.8rem; margin: 8px 0;">${data.sharingText}</p>
+  //   <p style="font-size: 0.85rem; font-weight: bold;">${data.name}</p>
+  // `;
+
+  //   return container;
+  // }
+
   function createPreviewElement(data) {
     const container = document.createElement('div');
-    container.style.position = 'fixed';
-    container.style.top = '0';
-    container.style.left = '0';
+
+    // ✅ On force les dimensions Story
     container.style.width = '360px';
     container.style.height = '640px';
     container.style.padding = '12px';
-    container.style.background = '#ffffff';
     container.style.boxSizing = 'border-box';
+    container.style.background = '#fff';
+    container.style.fontFamily = 'Arial, sans-serif';
     container.style.display = 'flex';
     container.style.flexDirection = 'column';
-    container.style.fontFamily = 'Arial, sans-serif';
-    container.style.opacity = '0'; // invisible mais visible pour le rendu
-    container.style.pointerEvents = 'none';
-    container.style.zIndex = '-1';
+    container.style.justifyContent = 'flex-start';
 
+    // ✅ Injecte le HTML complet avec classes
     container.innerHTML = `
-    <p style="font-size: 1rem; margin-bottom: 8px;">TENY SOA SAKAFO Alatsinainy 2A</p>
-    <div style="flex-grow: 1; min-height: 320px; position: relative; overflow: hidden; margin-bottom: 10px;">
-      <img src="${data.image}" alt="${data.name}" style="width: 100%; height: 100%; object-fit: fill;" />
-      <div style="position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.75); padding: 8px 12px; font-weight: 500;">
-        ${data.sentence}
+    <section class="sharing-block">
+      <p>TENY SOA SAKAFO Alatsinainy 2A</p>
+      <div class="image-container">
+        <div class="background-image" style="background-image: url('${data.image}');"></div>
+        <div class="sentence-overlay">${data.sentence}</div>
       </div>
-    </div>
-    <p style="font-size: 0.8rem; margin: 8px 0;">${data.sharingText}</p>
-    <p style="font-size: 0.85rem; font-weight: bold;">${data.name}</p>
+      <p class="sharing-text">${data.sharingText}</p>
+      <p class="sharing-name">${data.name}</p>
+    </section>
   `;
+
+    // ✅ Ajoute les styles à la main (comme dans ton fichier CSS)
+    const style = document.createElement('style');
+    style.textContent = `
+    .sharing-block {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 5px;
+      box-sizing: border-box;
+    }
+
+    .sharing-block > p {
+      margin: 0 0 5px;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .image-container {
+      position: relative;
+      overflow: hidden;
+      flex-grow: 1;
+      min-height: 320px;
+      margin-bottom: 10px;
+    }
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+}
+
+
+    .sentence-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.75);
+      color: #111;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      max-height: 2.8em;
+      overflow: hidden;
+    }
+
+    .sharing-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.7rem;
+    }
+
+    .sharing-text,
+    .sharing-name {
+      flex-shrink: 0;
+    }
+
+    .sharing-name {
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+  `;
+
+    container.appendChild(style);
 
     return container;
   }

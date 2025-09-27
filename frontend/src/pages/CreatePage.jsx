@@ -22,6 +22,292 @@ export default function CreatePage() {
     }
   }
 
+  // async function handleAddSharing(event) {
+  //   event.preventDefault();
+
+  //   const formData = new FormData(event.target);
+  //   const newData = {
+  //     name: formData.get('name'),
+  //     sentence: formData.get('sentence'),
+  //     sharingText: formData.get('sharingText'),
+  //     image: imageDataUrl, // image en base64 !
+  //   };
+
+  //   // 1. Générer une carte temporaire invisible dans le DOM
+  //   const previewElement = createPreviewElement(newData);
+  //   document.body.appendChild(previewElement); // ajouter au DOM
+
+  //   // 🔍 DEBUG: rendre visible temporairement pour voir si l'élément est correct
+  //   previewElement.style.border = '5px solid red'; // encadré rouge
+  //   previewElement.style.opacity = '1'; // visible
+  //   previewElement.style.pointerEvents = 'auto'; // cliquable si besoin
+  //   previewElement.style.zIndex = '9999'; // devant tout
+
+  //   // 3. Attendre que le rendu DOM soit prêt
+  //   await new Promise((resolve) => setTimeout(resolve, 300));
+
+  //   // 2. Capturer et télécharger l’image
+  //   try {
+  //     const img = previewElement.querySelector('img');
+  //     await new Promise((resolve, reject) => {
+  //       if (!img) {
+  //         console.error("Aucune image trouvée dans l'élément");
+  //         reject();
+  //       }
+
+  //       img.onload = () => {
+  //         console.log("✅ Image dans l'élément temporaire chargée");
+  //         // On attend encore un peu après le onload
+  //         setTimeout(resolve, 500); // 500ms minimum
+  //       };
+
+  //       img.onerror = () => {
+  //         console.error("Erreur de chargement de l'image");
+  //         reject();
+  //       };
+
+  //       if (img.complete && img.naturalHeight !== 0) {
+  //         resolve();
+  //       } else {
+  //         img.onload = resolve;
+  //         img.onerror = () => {
+  //           console.error("Erreur de chargement de l'image");
+  //           reject();
+  //         };
+  //       }
+  //     });
+
+  //     await new Promise((r) => setTimeout(r, 500)); // ✅ délai visuel
+
+  //     console.log("Contenu de l'élément preview juste avant toPng:");
+  //     console.log(previewElement.outerHTML);
+
+  //     const dataUrl = await toPng(previewElement, {
+  //       width: 360,
+  //       height: 640,
+  //       quality: 1,
+  //       cacheBust: true,
+  //     });
+
+  //     console.log('Image PNG générée 🎨', dataUrl);
+
+  //     // Pour test : afficher l’image dans une popup
+  //     const imgWindow = window.open('');
+  //     imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
+  //     download(dataUrl, `${newData.name}-story.png`);
+  //   } catch (err) {
+  //     console.error('Erreur lors de la génération de l’image :', err);
+  //   }
+
+  //   // 3. Nettoyer le DOM (supprimer la carte temporaire)
+  //   document.body.removeChild(previewElement);
+
+  //   // 4. Envoyer vers l’API
+  //   const success = await sendToApi(newData);
+  //   if (success) {
+  //     navigate('/');
+  //   }
+  // }
+
+  // async function handleAddSharing(event) {
+  //   event.preventDefault();
+
+  //   const formData = new FormData(event.target);
+  //   const newData = {
+  //     name: formData.get('name'),
+  //     sentence: formData.get('sentence'),
+  //     sharingText: formData.get('sharingText'),
+  //     image: imageDataUrl,
+  //   };
+
+  //   // 1. Créer l'aperçu visible
+  //   const previewElement = createPreviewElement(newData);
+  //   document.body.appendChild(previewElement);
+
+  //   // 2. Afficher l’aperçu temporaire pendant 2 secondes (UX + rendu assuré)
+  //   previewElement.style.position = 'fixed';
+  //   previewElement.style.top = '50%';
+  //   previewElement.style.left = '50%';
+  //   previewElement.style.transform = 'translate(-50%, -50%)';
+  //   previewElement.style.zIndex = '9999';
+  //   previewElement.style.border = '2px solid #ccc';
+  //   previewElement.style.boxShadow = '0 0 12px rgba(0,0,0,0.3)';
+
+  //   await new Promise((r) => setTimeout(r, 2000)); // Attente 2 secondes
+
+  //   try {
+  //     const dataUrl = await toPng(previewElement, {
+  //       width: 360,
+  //       height: 640,
+  //       quality: 1,
+  //       cacheBust: true,
+  //     });
+
+  //     console.log('✅ Image PNG générée', dataUrl);
+
+  //     // (Optionnel) ouvrir la popup de prévisualisation
+  //     const imgWindow = window.open('');
+  //     imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
+  //     download(dataUrl, `${newData.name}-story.png`);
+  //   } catch (err) {
+  //     console.error('Erreur lors de la génération de l’image :', err);
+  //   }
+
+  //   // 3. Nettoyer l’élément du DOM
+  //   document.body.removeChild(previewElement);
+
+  //   // 4. Envoi à l’API
+  //   const success = await sendToApi(newData);
+  //   if (success) {
+  //     navigate('/');
+  //   }
+  // }
+
+  // async function handleAddSharing(event) {
+  //   event.preventDefault();
+
+  //   const formData = new FormData(event.target);
+  //   const newData = {
+  //     name: formData.get('name'),
+  //     sentence: formData.get('sentence'),
+  //     sharingText: formData.get('sharingText'),
+  //     image: imageDataUrl,
+  //   };
+
+  //   // 1. Créer l'élément preview visible
+  //   const previewElement = createPreviewElement(newData);
+
+  //   // Ajout au DOM
+  //   document.body.appendChild(previewElement);
+
+  //   // Styles pour qu’il soit visible et centrée pendant le rendu
+  //   previewElement.style.position = 'fixed';
+  //   previewElement.style.top = '50%';
+  //   previewElement.style.left = '50%';
+  //   previewElement.style.transform = 'translate(-50%, -50%)';
+  //   previewElement.style.zIndex = '9999';
+  //   previewElement.style.background = '#ffffff';
+  //   previewElement.style.border = '2px solid rgba(0,0,0,0.2)';
+  //   previewElement.style.boxShadow = '0 0 20px rgba(0,0,0,0.2)';
+  //   previewElement.style.opacity = '1';
+  //   previewElement.style.pointerEvents = 'none';
+
+  //   // 2. Attendre que l’image et styles soient rendus
+  //   await new Promise((resolve) => {
+  //     // attendre deux cycles d’animation frame + un délai
+  //     requestAnimationFrame(() => {
+  //       requestAnimationFrame(() => {
+  //         setTimeout(resolve, 300);
+  //       });
+  //     });
+  //   });
+
+  //   // 3. Capturer
+  //   let dataUrl;
+  //   try {
+  //     dataUrl = await toPng(previewElement, {
+  //       // tu peux omettre width/height ou les garder comme ici
+  //       width: previewElement.offsetWidth,
+  //       height: previewElement.offsetHeight,
+  //       cacheBust: true,
+  //     });
+  //     console.log('✅ Image PNG générée', dataUrl);
+
+  //     // Afficher pour test
+  //     const imgWindow = window.open('');
+  //     imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
+  //     download(dataUrl, `${newData.name}-story.png`);
+  //   } catch (err) {
+  //     console.error('Erreur lors de la génération de l’image :', err);
+  //   }
+
+  //   // 4. Retirer l’élément
+  //   document.body.removeChild(previewElement);
+
+  //   // 5. Envoyer vers l’API
+  //   const success = await sendToApi(newData);
+  //   if (success) {
+  //     navigate('/');
+  //   }
+  // }
+
+  // async function handleAddSharing(event) {
+  //   event.preventDefault();
+
+  //   const formData = new FormData(event.target);
+  //   const newData = {
+  //     name: formData.get('name'),
+  //     sentence: formData.get('sentence'),
+  //     sharingText: formData.get('sharingText'),
+  //     image: imageDataUrl,
+  //   };
+
+  //   // 1. Créer l’aperçu réel
+  //   const previewElement = createPreviewElement(newData);
+
+  //   // 2. Style visible à l'écran pour l'utilisateur
+  //   previewElement.style.position = 'fixed';
+  //   previewElement.style.top = '50%';
+  //   previewElement.style.left = '50%';
+  //   previewElement.style.transform = 'translate(-50%, -50%)';
+  //   previewElement.style.zIndex = '9999';
+  //   previewElement.style.background = '#fff';
+  //   previewElement.style.border = '1px solid #ccc';
+  //   previewElement.style.boxShadow = '0 0 10px rgba(0,0,0,0.2)';
+  //   previewElement.style.opacity = '1';
+  //   previewElement.style.pointerEvents = 'none';
+
+  //   document.body.appendChild(previewElement);
+
+  //   // 3. Afficher un petit message de chargement
+  //   const message = document.createElement('div');
+  //   message.innerText = 'Préparation de l’image...';
+  //   message.style.position = 'fixed';
+  //   message.style.top = '20px';
+  //   message.style.left = '50%';
+  //   message.style.transform = 'translateX(-50%)';
+  //   message.style.background = '#000';
+  //   message.style.color = '#fff';
+  //   message.style.padding = '8px 16px';
+  //   message.style.borderRadius = '5px';
+  //   message.style.zIndex = '10000';
+  //   document.body.appendChild(message);
+
+  //   // 4. Attendre que tout soit bien rendu à l’écran
+  //   await new Promise((resolve) => setTimeout(resolve, 2000)); // 2s
+
+  //   // 5. Capturer l’image
+  //   let dataUrl;
+  //   try {
+  //     dataUrl = await toPng(previewElement, {
+  //       cacheBust: true,
+  //       backgroundColor: '#fff',
+  //     });
+  //     console.log('✅ Image PNG générée', dataUrl);
+
+  //     // Pour test
+  //     const imgWindow = window.open('');
+  //     imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+
+  //     download(dataUrl, `${newData.name}-story.png`);
+  //   } catch (err) {
+  //     console.error('Erreur lors de la génération de l’image :', err);
+  //   }
+
+  //   // 6. Nettoyage DOM
+  //   document.body.removeChild(previewElement);
+  //   document.body.removeChild(message);
+
+  //   // 7. Envoyer vers l’API
+  //   const success = await sendToApi(newData);
+  //   if (success) {
+  //     navigate('/');
+  //   }
+  // }
+
   async function handleAddSharing(event) {
     event.preventDefault();
 
@@ -30,77 +316,53 @@ export default function CreatePage() {
       name: formData.get('name'),
       sentence: formData.get('sentence'),
       sharingText: formData.get('sharingText'),
-      image: imageDataUrl, // image en base64 !
+      image: imageDataUrl,
     };
 
-    // 1. Générer une carte temporaire invisible dans le DOM
+    // 1. Créer l’aperçu réel
     const previewElement = createPreviewElement(newData);
-    document.body.appendChild(previewElement); // ajouter au DOM
 
-    // 🔍 DEBUG: rendre visible temporairement pour voir si l'élément est correct
-    previewElement.style.border = '5px solid red'; // encadré rouge
-    previewElement.style.opacity = '1'; // visible
-    previewElement.style.pointerEvents = 'auto'; // cliquable si besoin
-    previewElement.style.zIndex = '9999'; // devant tout
+    // 2. Style visible à l'écran pour l'utilisateur
+    previewElement.style.position = 'fixed';
+    previewElement.style.top = '50%';
+    previewElement.style.left = '50%';
+    previewElement.style.transform = 'translate(-50%, -50%)';
+    previewElement.style.zIndex = '9999';
+    previewElement.style.background = '#fff';
+    previewElement.style.border = '1px solid #ccc';
+    previewElement.style.boxShadow = '0 0 10px rgba(0,0,0,0.2)';
+    previewElement.style.opacity = '1';
+    previewElement.style.pointerEvents = 'none';
 
-    // 2. Rendre visible mais hors écran
-    // previewElement.style.position = 'absolute';
-    // previewElement.style.top = '-10000px';
-    // previewElement.style.left = '0';
-    // previewElement.style.width = '360px';
-    // previewElement.style.height = '640px';
-    // previewElement.style.pointerEvents = 'none';
-    // previewElement.style.overflow = 'hidden';
+    document.body.appendChild(previewElement);
 
-    // 3. Attendre que le rendu DOM soit prêt
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    // 3. Afficher un petit message de chargement
+    const message = document.createElement('div');
+    message.innerText = 'Préparation de l’image...';
+    message.style.position = 'fixed';
+    message.style.top = '20px';
+    message.style.left = '50%';
+    message.style.transform = 'translateX(-50%)';
+    message.style.background = '#000';
+    message.style.color = '#fff';
+    message.style.padding = '8px 16px';
+    message.style.borderRadius = '5px';
+    message.style.zIndex = '10000';
+    document.body.appendChild(message);
 
-    // 2. Capturer et télécharger l’image
+    // 4. Attendre que tout soit bien rendu à l’écran
+    await new Promise((resolve) => setTimeout(resolve, 2000)); // 2s
+
+    // 5. Capturer l’image
+    let dataUrl;
     try {
-      const img = previewElement.querySelector('img');
-      await new Promise((resolve, reject) => {
-        if (!img) {
-          console.error("Aucune image trouvée dans l'élément");
-          reject();
-        }
-
-        img.onload = () => {
-          console.log("✅ Image dans l'élément temporaire chargée");
-          // On attend encore un peu après le onload
-          setTimeout(resolve, 500); // 500ms minimum
-        };
-
-        img.onerror = () => {
-          console.error("Erreur de chargement de l'image");
-          reject();
-        };
-
-        if (img.complete && img.naturalHeight !== 0) {
-          resolve();
-        } else {
-          img.onload = resolve;
-          img.onerror = () => {
-            console.error("Erreur de chargement de l'image");
-            reject();
-          };
-        }
-      });
-
-      await new Promise((r) => setTimeout(r, 500)); // ✅ délai visuel
-
-      console.log("Contenu de l'élément preview juste avant toPng:");
-      console.log(previewElement.outerHTML);
-
-      const dataUrl = await toPng(previewElement, {
-        width: 360,
-        height: 640,
-        quality: 1,
+      dataUrl = await toPng(previewElement, {
         cacheBust: true,
+        backgroundColor: '#fff',
       });
+      console.log('✅ Image PNG générée', dataUrl);
 
-      console.log('Image PNG générée 🎨', dataUrl);
-
-      // Pour test : afficher l’image dans une popup
+      // Pour test
       const imgWindow = window.open('');
       imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
 
@@ -109,10 +371,11 @@ export default function CreatePage() {
       console.error('Erreur lors de la génération de l’image :', err);
     }
 
-    // 3. Nettoyer le DOM (supprimer la carte temporaire)
+    // 6. Nettoyage DOM
     document.body.removeChild(previewElement);
+    document.body.removeChild(message);
 
-    // 4. Envoyer vers l’API
+    // 7. Envoyer vers l’API
     const success = await sendToApi(newData);
     if (success) {
       navigate('/');

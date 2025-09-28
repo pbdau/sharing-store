@@ -175,7 +175,7 @@ export default function CreatePage() {
       .background-image {
         width: 100%;
         height: 100%;
-        background-size: cover;
+        background-size: contain;
         background-position: center;
         background-repeat: no-repeat;
         display: block;

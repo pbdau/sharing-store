@@ -10,15 +10,17 @@ export default function HomePage() {
     try {
       const res = await fetch('http://localhost:5000/api/sharings');
       const response = await res.json();
-      console.log(response.data);
+      console.log('Réponse de backend: ', response.data);
       setSharings(response.data);
     } catch (error) {
-      console.error('Erreur: ', error.message);
+      console.error('Erreur dans fetching: ', error);
     }
   }
 
   useEffect(() => {
+    console.log('HomePage mounted');
     fetchSharings();
+    // console.log(sharings);
   }, []);
 
   async function deleteSharing(id) {
@@ -46,18 +48,6 @@ export default function HomePage() {
 
   const sharingList = sharings.map((share, index) => {
     return (
-      // <div key={index}>
-      //   <p>{share.name}</p>
-      //   <p>{share.sentence}</p>
-      //   <p>{share.sharingText}</p>
-      //   <p>{share.image}</p>
-      //   <button onClick={() => deleteSharing(share._id)}>Supprimer</button>
-      //   <Link to={`edit/${share._id}`}>
-      //     <button>Modifier</button>
-      //   </Link>
-      //   {/* <button onClick={() => updateSharing(share._id)}>Modifier</button> */}
-      // </div>
-
       <section className="sharing-card" key={index}>
         <section className="sharing-block">
           <p>TENY SOA SAKAFO Alatsinainy 2A</p>
@@ -75,27 +65,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
-      // <div key={index}>
-      //   <div className="sharing-wrapper">
-      //     <section className="sharing-card" key={index}>
-      //       <h2>{share.title}</h2>
-      //       <div className="image-container">
-      //         <img src={share.image} alt={share.name} />
-      //         <div className="sentence-overlay">{share.sentence}</div>
-      //       </div>
-      //       <p className="sharing-text">{share.sharingText}</p>
-      //       <p className="sharing-name">{share.name}</p>
-      //     </section>
-
-      //     <div className="sharing-buttons">
-      //       <button onClick={() => deleteSharing(share._id)}>Supprimer</button>
-      //       <Link to={`edit/${share._id}`}>
-      //         <button>Modifier</button>
-      //       </Link>
-      //     </div>
-      //   </div>
-      // </div>
     );
   });
 

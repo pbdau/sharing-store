@@ -510,7 +510,7 @@ export default function CreatePage() {
   background-repeat: no-repeat;
   display: block;
 }
-
+e
 
     .sentence-overlay {
       position: absolute;

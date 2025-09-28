@@ -53,10 +53,10 @@ export default function HomePage() {
           <p>TENY SOA SAKAFO Alatsinainy 2A</p>
           <div className="image-container">
             <img src={share.image} alt={share.name} />
-            <div className="sentence-overlay">{share.sentence}</div>
+            <span className="sentence-overlay">"{share.sentence}"</span>
           </div>
-          <p className="sharing-text">{share.sharingText}</p>
-          <p className="sharing-name">{share.name}</p>
+          <span className="sharing-text">{share.sharingText}</span>
+          <span className="sharing-name">{share.name}</span>
         </section>
         <div className="sharing-buttons">
           <button onClick={() => deleteSharing(share._id)}>Supprimer</button>

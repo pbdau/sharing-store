@@ -8,33 +8,37 @@ export default function CreatePage() {
   const navigate = useNavigate();
   const [imageDataUrl, setImageDataUrl] = useState('');
 
+  // Gère le chargement d’une image locale via un input type file (non utilisé ici)
   function handleImageUpload(event) {
-    const file = event.target.files[0];
+    const file = event.target.files[0]; // Récupère le fichier sélectionné
     if (file) {
-      const reader = new FileReader();
+      const reader = new FileReader(); // Crée un lecteur de fichier
       reader.onloadend = () => {
-        setImageDataUrl(reader.result);
+        setImageDataUrl(reader.result); // Sauvegarde la data URL de l’image
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(file); // Lit le fichier en data URL
     }
   }
 
+  // Fonction déclenchée lors de la soumission du formulaire
   async function handleAddSharing(event) {
-    event.preventDefault();
+    event.preventDefault(); // Empêche le rechargement de la page
 
-    const formData = new FormData(event.target);
+    const formData = new FormData(event.target); // Récupère les données du formulaire
 
+    // Récupère chaque champ du formulaire
     const imageUrl = formData.get('imageUrl');
     const newData = {
       name: formData.get('name'),
       sentence: formData.get('sentence'),
       sharingText: formData.get('sharingText'),
-      image: imageUrl, // On passe l'URL directement
+      image: imageUrl, // On utilise directement l’URL de l’image
     };
 
+    // Crée un aperçu (preview) de la carte à partir des données
     const previewElement = createPreviewElement(newData);
 
-    // Style visible et centré
+    // Applique des styles pour afficher cet aperçu au centre de l’écran
     previewElement.style.position = 'fixed';
     previewElement.style.top = '50%';
     previewElement.style.left = '50%';
@@ -44,11 +48,12 @@ export default function CreatePage() {
     previewElement.style.border = '1px solid #ccc';
     previewElement.style.boxShadow = '0 0 10px rgba(0,0,0,0.2)';
     previewElement.style.opacity = '1';
-    previewElement.style.pointerEvents = 'none';
+    previewElement.style.pointerEvents = 'none'; // Désactive les interactions
 
+    // Ajoute l’aperçu au DOM
     document.body.appendChild(previewElement);
 
-    // Message de chargement
+    // Crée et affiche un message de chargement en haut de la page
     const message = document.createElement('div');
     message.innerText = 'Préparation de l’image...';
     Object.assign(message.style, {
@@ -64,53 +69,61 @@ export default function CreatePage() {
     });
     document.body.appendChild(message);
 
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    // Attend 2 secondes (simule un chargement)
+    await new Promise((resolve) => setTimeout(resolve, 3000));
 
     try {
+      // Capture l’aperçu en image avec html2canvas
       const canvas = await html2canvas(previewElement, {
         backgroundColor: '#ffffff',
-        useCORS: true,
-        scale: 2,
+        useCORS: true, // Autorise les images cross-origin
+        scale: 2, // Résolution de l’image capturée
       });
-      const dataUrl = canvas.toDataURL('image/png');
+      const dataUrl = canvas.toDataURL('image/png'); // Convertit en data URL PNG
 
-      // Popup test
+      // Ouvre une nouvelle fenêtre pour afficher l’image générée (test)
       const imgWindow = window.open('');
       imgWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
 
+      // Déclenche le téléchargement de l’image sur l’ordinateur
       download(dataUrl, `${newData.name}-story.png`);
     } catch (err) {
       console.error('Erreur html2canvas:', err);
     }
 
+    // Retire l’aperçu et le message du DOM
     document.body.removeChild(previewElement);
     document.body.removeChild(message);
 
+    // Envoie les données à l’API backend
     const success = await sendToApi(newData);
     if (success) {
-      navigate('/');
+      navigate('/'); // Redirige vers la page d’accueil si succès
     }
   }
 
+  // Envoie les données au serveur via POST
   async function sendToApi(data) {
     try {
       const res = await fetch('http://localhost:5000/api/sharings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(data), // Convertit en JSON
       });
 
       if (!res.ok) throw new Error("Échec de l'envoi vers l'API");
 
-      return res.json();
+      return res.json(); // Retourne la réponse JSON du serveur
     } catch (error) {
       console.error('Erreur API:', error.message);
     }
   }
 
+  // Crée un élément HTML qui sert de prévisualisation avec les données reçues
   function createPreviewElement(data) {
     const container = document.createElement('div');
 
+    // Style de base du conteneur
     container.style.width = '360px';
     container.style.height = '640px';
     container.style.padding = '12px';
@@ -121,6 +134,7 @@ export default function CreatePage() {
     container.style.flexDirection = 'column';
     container.style.justifyContent = 'flex-start';
 
+    // Contenu HTML avec les données (image, texte, nom)
     container.innerHTML = `
       <section class="sharing-block">
         <p>TENY SOA SAKAFO Alatsinainy 2A</p>
@@ -133,6 +147,7 @@ export default function CreatePage() {
       </section>
     `;
 
+    // Ajoute des styles CSS spécifiques pour le rendu
     const style = document.createElement('style');
     style.textContent = `
       .sharing-block {
@@ -200,9 +215,10 @@ export default function CreatePage() {
     `;
     container.appendChild(style);
 
-    return container;
+    return container; // Retourne l’élément prêt à être affiché
   }
 
+  // JSX du formulaire affiché à l’écran
   return (
     <section className="createpage-container">
       <h1>Create new Sharing "BRANCH_1"</h1>
@@ -227,15 +243,7 @@ export default function CreatePage() {
             placeholder="..."
           />
 
-          {/* <label htmlFor="imageId">Sary:</label>
-          <input
-            type="file"
-            id="imageId"
-            name="image"
-            accept="image/*"
-            onChange={handleImageUpload}
-          /> */}
-
+          {/* Champ pour saisir une URL d’image (champ text, pas file) */}
           <label htmlFor="imageUrlId">URL de l’image :</label>
           <input
             type="text"

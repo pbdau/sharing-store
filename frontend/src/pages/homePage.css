@@ -38,15 +38,15 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
 }
 
-.sharing-block > p {
+/* .sharing-block > p {
   margin: 0 0 8px;
   font-size: 0.85rem;
   line-height: 1.3;
   color: #a9a4a0; /* gris clair */
-  /* Suppression des bordures ici */
+/* Suppression des bordures ici
   padding-bottom: 5px;
   font-style: normal;
-}
+} */
 
 .image-container {
   position: relative;
@@ -86,7 +86,7 @@
 }
 
 .sharing-text {
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   line-height: 1.5;
   color: #c7bfae;
   overflow: hidden;

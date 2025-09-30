@@ -1,52 +1,53 @@
 const mockSharings = [
-  {
-    _id: '1',
-    name: 'Jean Dupont',
-    sentence:
-      'Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous (Lc 6, 19)',
-    sharingText:
-      "Considérez attentivement toutes ces circonstances, comment Jésus monte avec les Apôtres et descend ensuite vers la foule, car la foule ne pouvait voir le Christ que dans un lieu peu élevé, elle ne peut le suivre sur les hauteurs, sur le sommet des montagnes, mais dès qu'il descend, il trouve des infirmes, car les infirmes ne peuvent se trouver sur les hauteurs. ",
-    image:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTo27hoyHWEDvk7X6QWy3-_f523jg_Q4z0Nw&s',
-    createdAt: '2025-09-20T08:30:00Z',
-    updatedAt: '2025-09-20T08:30:00Z',
-  },
-  {
-    _id: '2',
-    name: 'Marie Claire',
-    sentence: 'Matthieu 5:9',
-    sharingText:
-      "Heureux les artisans de paix ! Ce verset m'encourage à être une source de réconciliation dans ma famille.",
-    image:
-      'https://cdn.prod.website-files.com/5ed7bf5384079963115358b8/670e2a487603df0319a376ca_632f11d64294154ba211f31a_origine-et-signification-du-mot-evangile-dans-la-bible.jpeg',
-    createdAt: '2025-09-21T10:15:00Z',
-    updatedAt: '2025-09-21T10:15:00Z',
-  },
-  {
-    _id: '3',
-    name: 'Paul Michel',
-    sentence: 'Luc 10:27',
-    sharingText: 'Aimer Dieu ',
-    image:
-      'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    createdAt: '2025-09-19T14:45:00Z',
-    updatedAt: '2025-09-19T14:45:00Z',
-  },
-  {
-    _id: '4',
-    name: 'Sophie Leroy',
-    sentence: 'Psaume 23:1',
-    sharingText:
-      "L'Éternel est mon berger : je ne manquerai de rien. Je me sens guidée et en sécurité.",
-    image:
-      'https://images.unsplash.com/photo-1594100513700-659fa01ce822?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    createdAt: '2025-09-18T09:00:00Z',
-    updatedAt: '2025-09-18T09:00:00Z',
-  },
+  // {
+  //   _id: '1',
+  //   name: 'Jean Dupont',
+  //   sentence:
+  //     'Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous (Lc 6, 19)',
+  //   sharingText:
+  //     "Considérez attentivement toutes ces circonstances, comment Jésus monte avec les Apôtres et descend ensuite vers la foule, car la foule ne pouvait voir le Christ que dans un lieu peu élevé, elle ne peut le suivre sur les hauteurs, sur le sommet des montagnes, mais dès qu'il descend, il trouve des infirmes, car les infirmes ne peuvent se trouver sur les hauteurs. ",
+  //   image:
+  //     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTo27hoyHWEDvk7X6QWy3-_f523jg_Q4z0Nw&s',
+  //   createdAt: '2025-09-20T08:30:00Z',
+  //   updatedAt: '2025-09-20T08:30:00Z',
+  // },
+  // {
+  //   _id: '2',
+  //   name: 'Marie Claire',
+  //   sentence: 'Matthieu 5:9',
+  //   sharingText:
+  //     "Heureux les artisans de paix ! Ce verset m'encourage à être une source de réconciliation dans ma famille.",
+  //   image:
+  //     'https://cdn.prod.website-files.com/5ed7bf5384079963115358b8/670e2a487603df0319a376ca_632f11d64294154ba211f31a_origine-et-signification-du-mot-evangile-dans-la-bible.jpeg',
+  //   createdAt: '2025-09-21T10:15:00Z',
+  //   updatedAt: '2025-09-21T10:15:00Z',
+  // },
+  // {
+  //   _id: '3',
+  //   name: 'Paul Michel',
+  //   sentence: 'Luc 10:27',
+  //   sharingText: 'Aimer Dieu ',
+  //   image:
+  //     'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+  //   createdAt: '2025-09-19T14:45:00Z',
+  //   updatedAt: '2025-09-19T14:45:00Z',
+  // },
+  // {
+  //   _id: '4',
+  //   name: 'Sophie Leroy',
+  //   sentence: 'Psaume 23:1',
+  //   sharingText:
+  //     "L'Éternel est mon berger : je ne manquerai de rien. Je me sens guidée et en sécurité.",
+  //   image:
+  //     'https://images.unsplash.com/photo-1594100513700-659fa01ce822?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+  //   createdAt: '2025-09-18T09:00:00Z',
+  //   updatedAt: '2025-09-18T09:00:00Z',
+  // },
   {
     _id: '5',
     name: 'Antoine Bernard',
-    sentence: 'Romains 8:28',
+    sentence:
+      "'Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous (Lc 6, 19)'",
     sharingText:
       "Toutes choses concourent au bien de ceux qui aiment Dieu. Ce verset m'aide à garder confiance même dans l'épreuve.",
     image:

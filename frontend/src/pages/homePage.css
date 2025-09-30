@@ -12,15 +12,16 @@
 
 .list-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   /* grid-template-columns: repeat(4, auto); */
-  row-gap: 40px;
-  column-gap: 30px;
+  gap: 40px;
 }
 
 /* ===== Carte individuelle ===== */
 .sharing-block {
   height: 470px;
+  display: flex;
+  flex-direction: column;
 }
 
 .sharing-date {

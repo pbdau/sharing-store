@@ -17,11 +17,10 @@ export default function HomePage() {
     }
   }
 
-  useEffect(() => {
-    console.log('HomePage mounted');
-    fetchSharings();
-    // console.log(sharings);
-  }, []);
+  // useEffect(() => {
+  //   console.log('HomePage mounted');
+  //   fetchSharings();
+  // }, []);
 
   async function deleteSharing(id) {
     try {
@@ -50,10 +49,13 @@ export default function HomePage() {
     return (
       <section className="sharing-card" key={index}>
         <section className="sharing-block">
-          <p>TENY SOA SAKAFO Alatsinainy 2A</p>
+          <p>
+            TENY SOA SAKAFO <span>Alatsinainy 2A</span>
+          </p>
+          <span>30-09-2025</span>
+          <p className="sentence-overlay">"{share.sentence}"</p>
           <div className="image-container">
             <img src={share.image} alt={share.name} />
-            <span className="sentence-overlay">"{share.sentence}"</span>
           </div>
           <span className="sharing-text">{share.sharingText}</span>
           <span className="sharing-name">{share.name}</span>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './homePage.css';
-// import mockSharings from '../../mock/mocksharing';
+import mockSharings from '../../mock/mocksharing';
 
 export default function HomePage() {
-  const [sharings, setSharings] = useState([]);
+  const [sharings, setSharings] = useState(mockSharings);
 
   async function fetchSharings() {
     try {

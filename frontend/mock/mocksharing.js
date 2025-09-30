@@ -49,7 +49,8 @@ const mockSharings = [
     sentence: 'Romains 8:28',
     sharingText:
       "Toutes choses concourent au bien de ceux qui aiment Dieu. Ce verset m'aide à garder confiance même dans l'épreuve.",
-    image: 'https://via.placeholder.com/600x400?text=Evangile+5',
+    image:
+      'https://diocesedetours.catholique.fr/fileadmin/diocese/contenus/rubriques_intemporelles/avance_au_large-2003-2.jpg',
     createdAt: '2025-09-17T16:20:00Z',
     updatedAt: '2025-09-17T16:20:00Z',
   },

@@ -52,8 +52,8 @@ export default function HomePage() {
           <p>
             TENY SOA SAKAFO <span>Alatsinainy 2A</span>
           </p>
-          <span>30-09-2025</span>
-          <p className="sentence-overlay">"{share.sentence}"</p>
+          <span className="sharing-date">30-09-2025</span>
+          <span className="sharing-sentence">"{share.sentence}"</span>
           <div className="image-container">
             <img src={share.image} alt={share.name} />
           </div>

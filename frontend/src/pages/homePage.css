@@ -32,26 +32,40 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 5px 5px;
+
+  background-color: #faf9f6;
 }
 
 .sharing-title {
   text-align: center;
-  /* margin-bottom: 0px; */
+
+  color: #2c5f2d; /* vert foncé style feuille */
+  font-weight: 600;
+  font-family: 'Georgia', serif;
 }
 
 .sharing-infos {
   font-size: 0.75rem;
   text-align: center;
+
+  color: #556b2f; /* vert olive */
+  font-style: italic;
 }
 
 .sharing-sentence {
   font-size: 0.8rem;
   text-align: center;
   padding: 7px 0;
+
+  color: #3a6b35; /* vert doux */
 }
 
 .image-container {
   min-height: 300px;
+
+  border: 2px solid #bfa243;
+  border-radius: 8px;
+  overflow: hidden;
 }
 .image-container > img {
   width: 100%;
@@ -67,8 +81,18 @@
   text-align: justify;
   display: flex;
   align-items: center;
+
+  color: #4a4a3a; /* brun-gris chaud */
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  background-color: #e6f0d4; /* vert très clair / pastel */
+  /* border-radius: 0 5px; */
 }
 
 .sharing-name {
   text-align: right;
+
+  color: #2c5f2d;
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 8px;
 }

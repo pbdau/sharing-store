@@ -53,7 +53,7 @@ export default function HomePage() {
             TENY SOA SAKAFO <span>Alatsinainy 2A</span>
           </p>
           <div className="sharing-infos">
-            <span className="sharing-date">30-09-2025</span>
+            <span className="sharing-date">30-09-2025</span>&nbsp;
             <span className="sharing-ref">(Lc 6, 1-15)</span>
           </div>
           <p className="sharing-sentence">"{share.sentence}"</p>

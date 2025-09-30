@@ -11,17 +11,18 @@ const mockSharings = [
   //   createdAt: '2025-09-20T08:30:00Z',
   //   updatedAt: '2025-09-20T08:30:00Z',
   // },
-  // {
-  //   _id: '2',
-  //   name: 'Marie Claire',
-  //   sentence: 'Matthieu 5:9',
-  //   sharingText:
-  //     "Heureux les artisans de paix ! Ce verset m'encourage à être une source de réconciliation dans ma famille.",
-  //   image:
-  //     'https://cdn.prod.website-files.com/5ed7bf5384079963115358b8/670e2a487603df0319a376ca_632f11d64294154ba211f31a_origine-et-signification-du-mot-evangile-dans-la-bible.jpeg',
-  //   createdAt: '2025-09-21T10:15:00Z',
-  //   updatedAt: '2025-09-21T10:15:00Z',
-  // },
+  {
+    _id: '2',
+    name: 'Marie Claire',
+    sentence:
+      'Elle est fondée sur les montagnes saintes.Le Seigneur aime les portes de Sion plus que toutes les demeures de Jacob. Pour ta gloire on parle de toi, ville de Dieu',
+    sharingText:
+      "Heureux les artisans de paix ! Ce verset m'encourage à être une source de réconciliation dans ma famille.",
+    image:
+      'https://cdn.prod.website-files.com/5ed7bf5384079963115358b8/670e2a487603df0319a376ca_632f11d64294154ba211f31a_origine-et-signification-du-mot-evangile-dans-la-bible.jpeg',
+    createdAt: '2025-09-21T10:15:00Z',
+    updatedAt: '2025-09-21T10:15:00Z',
+  },
   {
     _id: '3',
     name: 'Paul Michel',
@@ -35,9 +36,10 @@ const mockSharings = [
   {
     _id: '4',
     name: 'Sophie Leroy',
-    sentence: 'Psaume 23:1',
+    sentence:
+      'Elle est fondée sur les montagnes saintes.Le Seigneur aime les portes de Sion plus que toutes les demeures de Jacob. Pour ta gloire on parle de toi, ville de Dieu',
     sharingText:
-      "L'Éternel est mon berger : je ne manquerai de rien. Je me sens guidée et en sécurité.",
+      'Jésus va droit au but, et aux personnes qu’il rencontre, et qui lui demandent de le suivre, il dit aussi clairement quelles sont les conditions : ne pas avoir de demeure stable ; savoir se détacher des liens d’affection humains ; ne pas céder à la nostalgie du passé',
     image:
       'https://images.unsplash.com/photo-1594100513700-659fa01ce822?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     createdAt: '2025-09-18T09:00:00Z',

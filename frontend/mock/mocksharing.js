@@ -47,11 +47,12 @@ const mockSharings = [
     _id: '5',
     name: 'Antoine Bernard',
     sentence:
-      "'Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous (Lc 6, 19)'",
+      'Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous',
     sharingText:
-      "Toutes choses concourent au bien de ceux qui aiment Dieu. Ce verset m'aide à garder confiance même dans l'épreuve.",
+      'Jésus va droit au but, et aux personnes qu’il rencontre, et qui lui demandent de le suivre, il dit aussi clairement quelles sont les conditions : ne pas avoir de demeure stable ; savoir se détacher des liens d’affection humains ; ne pas céder à la nostalgie du passé. Mais Jésus dit aussi à ses disciples chargés de le précéder sur la route de Jérusalem, pour annoncer son passage, de ne rien imposer : s’ils ne trouvent pas la disponibilité pour l’accueillir, qu’ils poursuivent leur chemin, qu’ils avancent',
     image:
-      'https://diocesedetours.catholique.fr/fileadmin/diocese/contenus/rubriques_intemporelles/avance_au_large-2003-2.jpg',
+      // 'https://diocesedetours.catholique.fr/fileadmin/diocese/contenus/rubriques_intemporelles/avance_au_large-2003-2.jpg',
+      'https://www.editionsddb.fr/img/products/FIC231015.jpg',
     createdAt: '2025-09-17T16:20:00Z',
     updatedAt: '2025-09-17T16:20:00Z',
   },

@@ -49,11 +49,15 @@ export default function HomePage() {
     return (
       <section className="sharing-card" key={index}>
         <section className="sharing-block">
-          <p>
+          <p className="sharing-title">
             TENY SOA SAKAFO <span>Alatsinainy 2A</span>
           </p>
-          <span className="sharing-date">30-09-2025</span>
-          <span className="sharing-sentence">"{share.sentence}"</span>
+          <div className="sharing-infos">
+            <span className="sharing-date">30-09-2025</span>
+            <span className="sharing-ref">(Lc 6, 1-15)</span>
+          </div>
+
+          <p className="sharing-sentence">"{share.sentence}"</p>
           <div className="image-container">
             <img src={share.image} alt={share.name} />
           </div>

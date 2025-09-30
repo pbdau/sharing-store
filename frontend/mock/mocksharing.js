@@ -22,27 +22,27 @@ const mockSharings = [
   //   createdAt: '2025-09-21T10:15:00Z',
   //   updatedAt: '2025-09-21T10:15:00Z',
   // },
-  // {
-  //   _id: '3',
-  //   name: 'Paul Michel',
-  //   sentence: 'Luc 10:27',
-  //   sharingText: 'Aimer Dieu ',
-  //   image:
-  //     'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  //   createdAt: '2025-09-19T14:45:00Z',
-  //   updatedAt: '2025-09-19T14:45:00Z',
-  // },
-  // {
-  //   _id: '4',
-  //   name: 'Sophie Leroy',
-  //   sentence: 'Psaume 23:1',
-  //   sharingText:
-  //     "L'Éternel est mon berger : je ne manquerai de rien. Je me sens guidée et en sécurité.",
-  //   image:
-  //     'https://images.unsplash.com/photo-1594100513700-659fa01ce822?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  //   createdAt: '2025-09-18T09:00:00Z',
-  //   updatedAt: '2025-09-18T09:00:00Z',
-  // },
+  {
+    _id: '3',
+    name: 'Paul Michel',
+    sentence: 'Luc 10:27',
+    sharingText: 'Aimer Dieu ',
+    image:
+      'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    createdAt: '2025-09-19T14:45:00Z',
+    updatedAt: '2025-09-19T14:45:00Z',
+  },
+  {
+    _id: '4',
+    name: 'Sophie Leroy',
+    sentence: 'Psaume 23:1',
+    sharingText:
+      "L'Éternel est mon berger : je ne manquerai de rien. Je me sens guidée et en sécurité.",
+    image:
+      'https://images.unsplash.com/photo-1594100513700-659fa01ce822?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    createdAt: '2025-09-18T09:00:00Z',
+    updatedAt: '2025-09-18T09:00:00Z',
+  },
   {
     _id: '5',
     name: 'Antoine Bernard',
@@ -51,8 +51,8 @@ const mockSharings = [
     sharingText:
       'Jésus va droit au but, et aux personnes qu’il rencontre, et qui lui demandent de le suivre, il dit aussi clairement quelles sont les conditions : ne pas avoir de demeure stable ; savoir se détacher des liens d’affection humains ; ne pas céder à la nostalgie du passé. Mais Jésus dit aussi à ses disciples chargés de le précéder sur la route de Jérusalem, pour annoncer son passage, de ne rien imposer : s’ils ne trouvent pas la disponibilité pour l’accueillir, qu’ils poursuivent leur chemin, qu’ils avancent',
     image:
-      // 'https://diocesedetours.catholique.fr/fileadmin/diocese/contenus/rubriques_intemporelles/avance_au_large-2003-2.jpg',
-      'https://www.editionsddb.fr/img/products/FIC231015.jpg',
+      'https://diocesedetours.catholique.fr/fileadmin/diocese/contenus/rubriques_intemporelles/avance_au_large-2003-2.jpg',
+    // 'https://www.editionsddb.fr/img/products/FIC231015.jpg',
     createdAt: '2025-09-17T16:20:00Z',
     updatedAt: '2025-09-17T16:20:00Z',
   },

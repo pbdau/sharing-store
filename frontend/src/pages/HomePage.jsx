@@ -56,7 +56,6 @@ export default function HomePage() {
             <span className="sharing-date">30-09-2025</span>
             <span className="sharing-ref">(Lc 6, 1-15)</span>
           </div>
-
           <p className="sharing-sentence">"{share.sentence}"</p>
           <div className="image-container">
             <img src={share.image} alt={share.name} />

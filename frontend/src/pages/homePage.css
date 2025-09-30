@@ -16,6 +16,11 @@
   gap: 40px;
 } */
 
+.list-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
 /* ===== Carte individuelle ===== */
 .sharing-block {
   border: 1px solid;
@@ -23,7 +28,7 @@
   width: 360px;
   display: flex;
   flex-direction: column;
-  padding: 5px;
+  padding: 5px 5px;
 }
 
 .sharing-title {
@@ -52,6 +57,12 @@
 }
 
 .sharing-text {
-  font-size: 0.7rem;
-  padding: 15px 0;
+  /* max-height: 200px; */
+  font-size: 0.86rem;
+  padding: 5px 5px;
+  text-align: justify;
+}
+
+.sharing-name {
+  text-align: right;
 }

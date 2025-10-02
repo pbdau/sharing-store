@@ -39,17 +39,20 @@
 .sharing-title {
   text-align: center;
 
-  color: #2c5f2d; /* vert foncé style feuille */
+  color: #4b4b4b;
   font-weight: 600;
   font-family: 'Georgia', serif;
+  text-align: center;
 }
 
 .sharing-infos {
   font-size: 0.75rem;
   text-align: center;
 
-  color: #556b2f; /* vert olive */
+  color: #666666;
   font-style: italic;
+  font-size: 0.75rem;
+  text-align: center;
 }
 
 .sharing-sentence {
@@ -57,7 +60,10 @@
   text-align: center;
   padding: 7px 0;
 
-  color: #3a6b35; /* vert doux */
+  color: #3a3a3a;
+  font-size: 0.8rem;
+  text-align: justify;
+  padding: 7px 0;
 }
 
 .image-container {

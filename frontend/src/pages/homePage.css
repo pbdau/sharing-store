@@ -24,81 +24,105 @@
 
 /* ===== Carte individuelle ===== */
 
+/* Conteneur de la Carte (Le sharing-block) */
 .sharing-block {
-  border: 1px solid;
-  height: 640px;
-  width: 360px;
-  display: flex;
+  /* Dimensions et Mise en Page */
+  max-width: 350px;
+  margin: 20px auto; /* Centrage et espacement */
+  padding: 20px;
+  display: flex; /* Pour organiser les éléments en colonne */
   flex-direction: column;
-  justify-content: space-between;
-  padding: 5px 5px;
 
-  background-color: #faf9f6;
+  /* Style de Base */
+  background-color: #ffffff;
+  border-radius: 20px; /* Coins très arrondis pour la douceur */
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04); /* Ombre douce et moderne */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border: 1px solid #e0e0e0; /* Bordure très fine et subtile */
+
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif; /* Police moderne */
 }
 
+/* Effet de survol (Hover) */
+.sharing-block:hover {
+  transform: translateY(-5px); /* La carte se soulève légèrement */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 6px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Titre principal */
 .sharing-title {
-  text-align: center;
-
-  color: #4b4b4b;
-  font-weight: 600;
-  font-family: 'Georgia', serif;
-  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4caf50; /* Vert Principal */
+  margin-bottom: 5px;
+  line-height: 1.2;
 }
 
+/* Accentuation du titre (Le "Alatsinainy 2A") */
+.sharing-title span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffc107; /* Jaune Accentué */
+  display: block; /* Force le sous-titre à la ligne */
+  margin-top: 2px;
+}
+
+/* Bloc d'informations secondaires (Date et Référence) */
 .sharing-infos {
-  font-size: 0.75rem;
-  text-align: center;
-
-  color: #666666;
+  font-size: 0.85rem;
+  color: #8bc34a; /* Vert Clair/Terre */
+  margin-bottom: 15px;
   font-style: italic;
-  font-size: 0.75rem;
-  text-align: center;
 }
 
+/* La phrase (Citation) */
 .sharing-sentence {
-  font-size: 0.8rem;
-  text-align: center;
-  padding: 7px 0;
-
-  color: #3a3a3a;
-  font-size: 0.8rem;
-  text-align: justify;
-  padding: 7px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #333333; /* Texte sombre pour la lisibilité */
+  border-left: 4px solid #4caf50; /* Bande verticale d'accentuation */
+  padding-left: 15px;
+  margin: 15px 0 20px 0;
+  line-height: 1.5;
 }
 
+/* Conteneur de l'image */
 .image-container {
-  min-height: 300px;
-
-  border: 2px solid #bfa243;
-  border-radius: 8px;
   overflow: hidden;
+  border-radius: 12px; /* Coins arrondis pour l'image */
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* Optionnel: définir une hauteur fixe si vous voulez que toutes les images aient la même taille */
+  height: 200px;
 }
-.image-container > img {
+
+/* L'image elle-même */
+.image-container img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 5px;
+  object-fit: cover; /* Assure que l'image couvre le conteneur sans se déformer */
+  display: block;
 }
 
+/* Texte de partage (Le contenu principal) */
 .sharing-text {
-  height: 215px;
-  font-size: 0.86rem;
-  padding: 5px 5px;
-  text-align: justify;
-  display: flex;
-  align-items: center;
-
-  color: #4a4a3a; /* brun-gris chaud */
-  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
-  background-color: #e6f0d4; /* vert très clair / pastel */
-  /* border-radius: 0 5px; */
+  font-size: 0.95rem;
+  color: #555555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  display: block; /* Important pour que ça prenne toute la largeur */
 }
 
+/* Nom de l'auteur/source */
 .sharing-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4caf50; /* Vert Principal */
+  align-self: flex-end; /* Aligne le nom à droite */
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e0e0e0; /* Séparateur léger */
+  display: block;
+  width: 100%; /* S'assurer qu'il prend toute la largeur pour le séparateur */
   text-align: right;
-
-  color: #2c5f2d;
-  font-style: italic;
-  font-weight: 500;
-  margin-top: 8px;
 }

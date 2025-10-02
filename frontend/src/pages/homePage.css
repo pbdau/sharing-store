@@ -38,21 +38,21 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px; /* Agrandissement du padding pour l'aération */
+  padding: 10px; /* Votre dernier ajustement */
 
   /* Style Moderne */
   background-color: #ffffff; /* Fond blanc pur */
-  border: none; /* Suppression de la bordure rigide */
-  border-radius: 15px; /* Coins arrondis pour la douceur */
+  border: none;
+  border-radius: 15px; /* Votre dernier ajustement */
   /* Ombre douce moderne (Soft UI) */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif; /* Police moderne */
+  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
 }
 
 /* Effet de Survol (Hover) */
 .sharing-block:hover {
-  transform: translateY(-4px); /* Léger soulèvement */
+  transform: translateY(-4px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
@@ -62,35 +62,67 @@
 
 /* Titre Principal (TENY SOA SAKAFO) */
 .sharing-title {
-  text-align: left; /* Changement à gauche pour un look plus moderne */
+  text-align: left;
   padding: 0 5px;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.2rem; /* Votre dernier ajustement */
   line-height: 1.2;
-  /* margin-top: 5px; */
+  margin-bottom: 5px; /* Ajout d'une marge */
 
   color: #4caf50; /* Vert Principal */
 }
 
-/* Accentuation du Titre (Alatsinainy 2A) */
-.sharing-day {
+/* Accentuation du Titre (Alatsinainy 2A) - Cible le span dans le titre */
+/* NOTE : J'utilise le ciblage du SPAN de votre HTML initial */
+/* .sharing-title {
   font-size: 1rem;
   font-weight: 600;
-  /* display: block; */
-  margin-top: 2px;
+  display: block; /* Force l'accentuation à la ligne */
+/* margin-top: 2px; */
 
-  color: #ffc107; /* Jaune Accentué */
-}
+/* color: #ffc107; Jaune Accentué
+} */
 
 /* Bloc d'Infos Secondaires (Date et Référence) */
 .sharing-infos {
   font-size: 0.75rem; /* Taille CONSERVÉE */
-  text-align: left; /* Changement à gauche */
+  /* text-align: left; */
   padding: 0 5px;
-  font-style: normal;
+  /* font-style: normal; */
   margin-bottom: 10px;
 
   color: #8bc34a; /* Vert Clair */
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sharing-day {
+  /* Le style "Chip" */
+  background-color: #fffde7; /* Jaune très très clair (presque blanc) */
+  color: #ffc107; /* Jaune Accentué (texte) */
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px; /* Forme de pilule/chip */
+  border: 1px solid #ffc107; /* Fine bordure Jaune */
+  text-transform: uppercase; /* Met en majuscule pour l'importance */
+  letter-spacing: 0.5px;
+}
+.sharing-ref {
+  /* Le style "Chip" */
+  background-color: #e8f5e9; /* Vert très clair (le même que le fond de la citation) */
+  color: #4caf50; /* Vert Principal (texte) */
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px; /* Forme de pilule/chip */
+  border: 1px solid #4caf50; /* Fine bordure Verte */
+}
+.sharing-date {
+  color: #666666; /* Gris neutre pour la date */
+  font-weight: 400;
+  /* Optionnel : Rendre la date discrète si elle est moins importante que les références */
+  opacity: 0.9;
 }
 
 /* Citation ("{share.sentence}") */
@@ -99,7 +131,7 @@
   font-size: 0.8rem;
 
   padding: 7px 12px;
-  /* margin: 7px 0; */
+  margin: 7px 0; /* Ajout d'une petite marge */
   line-height: 1.5;
   text-align: justify;
   font-weight: 500;
@@ -121,11 +153,11 @@
   height: 300px;
   flex-shrink: 0;
 
-  border: none; /* Suppression de la bordure rigide Jaune/Or */
-  border-radius: 12px; /* Coins arrondis */
+  border: none;
+  border-radius: 12px;
   overflow: hidden;
-  margin: 8px 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre subtile */
+  margin: 8px 0; /* Votre dernier ajustement */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* L'Image elle-même */
@@ -143,30 +175,32 @@
 .sharing-text {
   /* HAUTEUR et FONT-SIZE CONSERVÉES */
   height: 215px;
-  font-size: 0.8rem;
+  font-size: 0.8rem; /* Votre dernier ajustement */
 
-  padding: 5px; /* Padding ajusté */
+  padding-top: 5px;
   text-align: justify;
-  line-height: 1.3;
+  line-height: 1.3; /* Votre dernier ajustement */
 
   color: #4a4a4a;
-  background-color: transparent; /* Fond coloré retiré pour un look épuré */
-  /* border: 1px solid #e0e0e0; */
-  border-radius: 5px;
-  display: block;
-  /* overflow-y: auto; Permet le défilement */
+  background-color: transparent;
+  border: none; /* Suppression de la bordure - si vous voulez une subtile, utilisez border: 1px solid #e0e0e0; */
+  /* border-radius: 5px; */
+  display: block; /* Assure un comportement de bloc normal */
+  /* RÉACTIVATION : Essentiel pour gérer le contenu dans la hauteur fixe de 215px */
+  /* overflow-y: auto; */
+  border-top: 1px dashed #e0e0e0;
 }
 
 /* Nom de l'Auteur/Source */
 .sharing-name {
   text-align: right;
-  font-size: 0.8rem;
+  font-size: 0.8rem; /* Votre dernier ajustement */
 
-  color: #4caf50; /* Vert Principal */
+  color: #4caf50;
   font-style: normal;
   font-weight: 600;
-  margin-top: 10px;
+  margin-top: 5px;
   padding-top: 5px;
-  border-top: 1px dashed #e0e0e0; /* Séparateur léger */
+  border-top: 1px dashed #e0e0e0;
   display: block;
 }

@@ -51,9 +51,9 @@ export default function HomePage() {
         <section className="sharing-block">
           <p className="sharing-title">TENY SOA SAKAFO</p>
           <div className="sharing-infos">
-            <span className="sharing-day">Alatsinainy 2A</span>&nbsp;
-            <span className="sharing-date">30-09-2025</span>&nbsp;
-            <span className="sharing-ref">(Lc 6, 1-15)</span>
+            <span className="sharing-day">Alatsinainy 2A</span>
+            <span className="sharing-ref">Lc 6, 1-15</span>
+            <span className="sharing-date">30-09-2025</span>
           </div>
           <p className="sharing-sentence">"{share.sentence}"</p>
           <div className="image-container">

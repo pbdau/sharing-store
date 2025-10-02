@@ -22,107 +22,151 @@
   gap: 30px;
 }
 
+/**************************************************/
+
 /* ===== Carte individuelle ===== */
 
-/* Conteneur de la Carte (Le sharing-block) */
+/* =================================================================
+   1. CONTENEUR GLOBAL : .sharing-block (Moderne + Dimensions Fixes)
+   ================================================================ */
 .sharing-block {
-  /* Dimensions et Mise en Page */
-  max-width: 350px;
-  margin: 20px auto; /* Centrage et espacement */
-  padding: 20px;
-  display: flex; /* Pour organiser les éléments en colonne */
+  /* Dimensions Fixes CONSERVÉES */
+  height: 640px;
+  width: 360px;
+
+  /* Structure CONSERVÉE */
+  display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: 10px; /* Agrandissement du padding pour l'aération */
 
-  /* Style de Base */
-  background-color: #ffffff;
-  border-radius: 20px; /* Coins très arrondis pour la douceur */
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04); /* Ombre douce et moderne */
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  border: 1px solid #e0e0e0; /* Bordure très fine et subtile */
-
-  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif; /* Police moderne */
+  /* Style Moderne */
+  background-color: #ffffff; /* Fond blanc pur */
+  border: none; /* Suppression de la bordure rigide */
+  border-radius: 15px; /* Coins arrondis pour la douceur */
+  /* Ombre douce moderne (Soft UI) */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif; /* Police moderne */
 }
 
-/* Effet de survol (Hover) */
+/* Effet de Survol (Hover) */
 .sharing-block:hover {
-  transform: translateY(-5px); /* La carte se soulève légèrement */
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 6px 10px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px); /* Léger soulèvement */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* Titre principal */
+/* =================================================================
+   2. TYPOGRAPHIE ET INFOS (Moderne + Palette Vert/Jaune)
+   ================================================================ */
+
+/* Titre Principal (TENY SOA SAKAFO) */
 .sharing-title {
-  font-size: 1.5rem;
+  text-align: left; /* Changement à gauche pour un look plus moderne */
+  padding: 0 5px;
   font-weight: 700;
-  color: #4caf50; /* Vert Principal */
-  margin-bottom: 5px;
+  font-size: 1.2rem;
   line-height: 1.2;
+  /* margin-top: 5px; */
+
+  color: #4caf50; /* Vert Principal */
 }
 
-/* Accentuation du titre (Le "Alatsinainy 2A") */
-.sharing-title span {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #ffc107; /* Jaune Accentué */
-  display: block; /* Force le sous-titre à la ligne */
-  margin-top: 2px;
-}
-
-/* Bloc d'informations secondaires (Date et Référence) */
-.sharing-infos {
-  font-size: 0.85rem;
-  color: #8bc34a; /* Vert Clair/Terre */
-  margin-bottom: 15px;
-  font-style: italic;
-}
-
-/* La phrase (Citation) */
-.sharing-sentence {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #333333; /* Texte sombre pour la lisibilité */
-  border-left: 4px solid #4caf50; /* Bande verticale d'accentuation */
-  padding-left: 15px;
-  margin: 15px 0 20px 0;
-  line-height: 1.5;
-}
-
-/* Conteneur de l'image */
-.image-container {
-  overflow: hidden;
-  border-radius: 12px; /* Coins arrondis pour l'image */
-  margin-bottom: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  /* Optionnel: définir une hauteur fixe si vous voulez que toutes les images aient la même taille */
-  height: 200px;
-}
-
-/* L'image elle-même */
-.image-container img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Assure que l'image couvre le conteneur sans se déformer */
-  display: block;
-}
-
-/* Texte de partage (Le contenu principal) */
-.sharing-text {
-  font-size: 0.95rem;
-  color: #555555;
-  margin-bottom: 15px;
-  line-height: 1.6;
-  display: block; /* Important pour que ça prenne toute la largeur */
-}
-
-/* Nom de l'auteur/source */
-.sharing-name {
+/* Accentuation du Titre (Alatsinainy 2A) */
+.sharing-day {
   font-size: 1rem;
   font-weight: 600;
+  /* display: block; */
+  margin-top: 2px;
+
+  color: #ffc107; /* Jaune Accentué */
+}
+
+/* Bloc d'Infos Secondaires (Date et Référence) */
+.sharing-infos {
+  font-size: 0.75rem; /* Taille CONSERVÉE */
+  text-align: left; /* Changement à gauche */
+  padding: 0 5px;
+  font-style: normal;
+  margin-bottom: 10px;
+
+  color: #8bc34a; /* Vert Clair */
+}
+
+/* Citation ("{share.sentence}") */
+.sharing-sentence {
+  /* FONT-SIZE CONSERVÉE */
+  font-size: 0.8rem;
+
+  padding: 7px 12px;
+  /* margin: 7px 0; */
+  line-height: 1.5;
+  text-align: justify;
+  font-weight: 500;
+
+  color: #333333;
+  /* Style de citation moderne */
+  background-color: #e8f5e9; /* Fond vert très clair */
+  border-left: 5px solid #4caf50; /* Bande verticale verte */
+  border-radius: 4px;
+}
+
+/* =================================================================
+   3. IMAGE (Hauteur Fixe + Style Moderne)
+   ================================================================ */
+
+/* Conteneur de l'Image */
+.image-container {
+  /* HAUTEUR CONSERVÉE */
+  height: 300px;
+  flex-shrink: 0;
+
+  border: none; /* Suppression de la bordure rigide Jaune/Or */
+  border-radius: 12px; /* Coins arrondis */
+  overflow: hidden;
+  margin: 8px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre subtile */
+}
+
+/* L'Image elle-même */
+.image-container > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =================================================================
+   4. TEXTE DE PARTAGE ET NOM
+   ================================================================ */
+
+/* Texte de Partage (Contenu Principal) */
+.sharing-text {
+  /* HAUTEUR et FONT-SIZE CONSERVÉES */
+  height: 215px;
+  font-size: 0.8rem;
+
+  padding: 5px; /* Padding ajusté */
+  text-align: justify;
+  line-height: 1.3;
+
+  color: #4a4a4a;
+  background-color: transparent; /* Fond coloré retiré pour un look épuré */
+  /* border: 1px solid #e0e0e0; */
+  border-radius: 5px;
+  display: block;
+  /* overflow-y: auto; Permet le défilement */
+}
+
+/* Nom de l'Auteur/Source */
+.sharing-name {
+  text-align: right;
+  font-size: 0.8rem;
+
   color: #4caf50; /* Vert Principal */
-  align-self: flex-end; /* Aligne le nom à droite */
+  font-style: normal;
+  font-weight: 600;
   margin-top: 10px;
-  padding-top: 10px;
+  padding-top: 5px;
   border-top: 1px dashed #e0e0e0; /* Séparateur léger */
   display: block;
-  width: 100%; /* S'assurer qu'il prend toute la largeur pour le séparateur */
-  text-align: right;
 }

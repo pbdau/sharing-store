@@ -315,7 +315,7 @@ export default function CreatePage() {
         padding: 10px;
         background-color: #ffffff;
         border: none;
-        border-radius: 15px;
+        border-radius: 10px;
         font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
         box-sizing: border-box; /* IMPORTANT pour inclure le padding dans la hauteur/largeur */
       }
@@ -402,15 +402,6 @@ export default function CreatePage() {
     margin: 8px 0;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-      .background-image {
-        width: 100%;
-        height: 100%;
-        background-size: cover; /* C'est votre "object-fit: cover" */
-        background-position: center;
-        background-repeat: no-repeat;
-        /* IMPORTANT : Permet à html2canvas de charger l'image distante */
-        /* cross-origin est défini dans le HTML mais le style doit le prendre en compte */
-      }
 
       .preview-img {
     /* width: 100%; <- Déjà défini inline (ou peut être laissé ici) */
@@ -438,11 +429,11 @@ export default function CreatePage() {
 
       .sharing-name {
         text-align: right;
-        font-size: 0.8rem;
+        font-size: 0.7rem;
         color: #4caf50;
         font-style: normal;
         font-weight: 600;
-        margin-top: 5px;
+        margin-top: 2px;
         padding-top: 5px;
         border-top: 1px dashed #e0e0e0;
         display: block;

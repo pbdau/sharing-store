@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './homePage.css';
-// import mockSharings from '../../mock/mocksharing';
+import mockSharings from '../../mock/mocksharing';
 
 export default function HomePage() {
-  const [sharings, setSharings] = useState([]);
+  const [sharings, setSharings] = useState(mockSharings);
 
   async function fetchSharings() {
     try {
@@ -17,11 +17,10 @@ export default function HomePage() {
     }
   }
 
-  useEffect(() => {
-    console.log('HomePage mounted');
-    fetchSharings();
-    // console.log(sharings);
-  }, []);
+  // useEffect(() => {
+  //   console.log('HomePage mounted');
+  //   fetchSharings();
+  // }, []);
 
   async function deleteSharing(id) {
     try {
@@ -50,13 +49,18 @@ export default function HomePage() {
     return (
       <section className="sharing-card" key={index}>
         <section className="sharing-block">
-          <p>TENY SOA SAKAFO Alatsinainy 2A</p>
+          <p className="sharing-title">TENY SOA SAKAFO</p>
+          <div className="sharing-infos">
+            <span className="sharing-day">Alatsinainy 2A</span>
+            <span className="sharing-ref">Lc 6, 1-15</span>
+            <span className="sharing-date">30-09-2025</span>
+          </div>
+          <p className="sharing-sentence">"{share.sentence}"</p>
           <div className="image-container">
             <img src={share.image} alt={share.name} />
-            <div className="sentence-overlay">{share.sentence}</div>
           </div>
-          <p className="sharing-text">{share.sharingText}</p>
-          <p className="sharing-name">{share.name}</p>
+          <span className="sharing-text">{share.sharingText}</span>
+          <span className="sharing-name">{share.name}</span>
         </section>
         <div className="sharing-buttons">
           <button onClick={() => deleteSharing(share._id)}>Supprimer</button>

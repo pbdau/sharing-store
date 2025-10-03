@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import html2canvas from 'html2canvas';
 import download from 'downloadjs';
 import { useState } from 'react';
 import './createPage.css';

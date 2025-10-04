@@ -8,47 +8,49 @@ import './createPage.css';
 export default function CreatePage() {
   const navigate = useNavigate();
   const [imageDataUrl, setImageDataUrl] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   // Gère le chargement d’une image locale via un input type file (non utilisé ici)
-  function handleImageUpload(event) {
-    const file = event.target.files[0]; // Récupère le fichier sélectionné
-    if (file) {
-      const reader = new FileReader(); // Crée un lecteur de fichier
-      reader.onloadend = () => {
-        setImageDataUrl(reader.result); // Sauvegarde la data URL de l’image
-      };
-      reader.readAsDataURL(file); // Lit le fichier en data URL
-    }
-  }
+  // function handleImageUpload(event) {
+  //   const file = event.target.files[0]; // Récupère le fichier sélectionné
+  //   if (file) {
+  //     const reader = new FileReader(); // Crée un lecteur de fichier
+  //     reader.onloadend = () => {
+  //       setImageDataUrl(reader.result); // Sauvegarde la data URL de l’image
+  //     };
+  //     reader.readAsDataURL(file); // Lit le fichier en data URL
+  //   }
+  // }
 
-  // Fonction d'aide pour attendre le chargement de l'image de fond
-
-  // Fonction déclenchée lors de la soumission du formulaire
   async function handleAddSharing(event) {
     event.preventDefault(); // Empêche le rechargement de la page
+    const file = event.target.image.files[0]; // récupère le fichier
 
-    const formData = new FormData(event.target); // Récupère les données du formulaire
+    const formData = new FormData();
+    formData.append('name', event.target.name.value);
+    formData.append('sentence', event.target.sentence.value);
+    formData.append('sharingText', event.target.sharingText.value);
+    formData.append('image', file); // fichier uploadé
 
-    // Récupère chaque champ du formulaire
-    const imageUrl = formData.get('imageUrl');
-    const newData = {
-      name: formData.get('name'),
-      sentence: formData.get('sentence'),
-      sharingText: formData.get('sharingText'),
-      image: imageUrl, // On utilise directement l’URL de l’image
-    };
+    try {
+      const response = await fetch('http://localhost:5000/api/sharings/', {
+        method: 'POST',
+        body: formData, // ⚠️ PAS de JSON.stringify
+      });
 
-    // Crée un aperçu (preview) de la carte à partir des données
+      const result = await response.json();
 
-    // Applique des styles pour afficher cet aperçu au centre de l’écran
-
-    // Ajoute l’aperçu au DOM
-
-    // Crée et affiche un message de chargement en haut de la page
-
-    // Attend 2 secondes (simule un chargement)
-
-    // Ajoutez ces données de structure à la fonction pour un rendu complet
+      if (result.success) {
+        alert('Sharing ajouté !');
+      } else {
+        // Erreur renvoyée par le backend (ex: champs manquants)
+        alert('Erreur: ' + result.message);
+      }
+    } catch (error) {
+      // Erreur réseau (serveur éteint, problème connexion...)
+      console.error('Erreur réseau:', error);
+      alert('Impossible de se connecter au serveur.');
+    }
   }
   // JSX du formulaire affiché à l’écran
   return (
@@ -75,13 +77,14 @@ export default function CreatePage() {
             placeholder="..."
           />
 
-          {/* Champ pour saisir une URL d’image (champ text, pas file) */}
-          <label htmlFor="imageUrlId">URL de l’image :</label>
+          {/* ⚠️ Champ fichier pour upload direct de l'image */}
+          <label htmlFor="imageFileId">Image (upload) :</label>
           <input
-            type="text"
-            id="imageUrlId"
-            name="imageUrl"
-            placeholder="https://exemple.com/monimage.jpg"
+            type="file"
+            id="imageFileId"
+            name="image"
+            accept="image/*" // limite aux fichiers images
+            // required
           />
 
           <button type="submit">Add Sharing</button>

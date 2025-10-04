@@ -4,13 +4,6 @@ import cloudinary from '../config/cloudinary.js';
 import fs from 'fs';
 
 // Configuration de Cloudinary avec les variables d'environnement (.env)
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME, // Nom de ton compte Cloudinary
-  api_key: process.env.CLOUDINARY_API_KEY, // Clé API
-  api_secret: process.env.CLOUDINARY_API_SECRET, // Secret API
-});
-
-// "upload.single('image')" signifie qu’on attend un seul fichier sous le nom "image"
 
 export const getSharings = async (req, res) => {
   try {

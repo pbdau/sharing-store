@@ -4,7 +4,8 @@ import './homePage.css';
 import mockSharings from '../../mock/mocksharing';
 
 export default function HomePage() {
-  const [sharings, setSharings] = useState(mockSharings);
+  // const [sharings, setSharings] = useState(mockSharings);
+  const [sharings, setSharings] = useState([]);
 
   async function fetchSharings() {
     try {
@@ -17,10 +18,10 @@ export default function HomePage() {
     }
   }
 
-  // useEffect(() => {
-  //   console.log('HomePage mounted');
-  //   fetchSharings();
-  // }, []);
+  useEffect(() => {
+    console.log('HomePage mounted');
+    fetchSharings();
+  }, []);
 
   async function deleteSharing(id) {
     try {

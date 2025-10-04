@@ -1,5 +1,16 @@
 import Sharing from '../models/sharing.model.js';
 import mongoose from 'mongoose';
+import cloudinary from '../config/cloudinary.js';
+import fs from 'fs';
+
+// Configuration de Cloudinary avec les variables d'environnement (.env)
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME, // Nom de ton compte Cloudinary
+  api_key: process.env.CLOUDINARY_API_KEY, // Clé API
+  api_secret: process.env.CLOUDINARY_API_SECRET, // Secret API
+});
+
+// "upload.single('image')" signifie qu’on attend un seul fichier sous le nom "image"
 
 export const getSharings = async (req, res) => {
   try {
@@ -24,27 +35,73 @@ export const getSharing = async (req, res) => {
   }
 };
 
+// export const createSharing = async (req, res) => {
+//   const sharing = req.body; // user will send this data
+
+//   // ✅ Si un fichier image a été uploadé via Multer
+//   if (req.file) {
+//     const result = await cloudinary.uploader.upload(req.file.path, {
+//       folder: 'sharings',
+//     });
+//     imageUrl = result.secure_url; // Remplace l'URL envoyée par celle de Cloudinary
+
+//     // Supprime le fichier temporaire sur le serveur
+//     fs.unlinkSync(req.file.path);
+//   }
+
+//   if (
+//     !sharing.name ||
+//     !sharing.sentence ||
+//     !sharing.sharingText ||
+//     !sharing.image
+//   ) {
+//     return res
+//       .status(400)
+//       .json({ succes: false, message: 'Please provide all fields' });
+//   }
+
+//   const newSharing = new Sharing(sharing);
+//   try {
+//     await newSharing.save();
+//     res.status(200).json({ succes: true, data: newSharing });
+//   } catch (error) {
+//     console.error('Error in Create product:', error.message);
+//     res.status(400).json({ success: false, message: 'Server Error' });
+//   }
+// };
+
 export const createSharing = async (req, res) => {
-  const sharing = req.body; // user will send this data
-
-  if (
-    !sharing.name ||
-    !sharing.sentence ||
-    !sharing.sharingText ||
-    !sharing.image
-  ) {
-    return res
-      .status(400)
-      .json({ succes: false, message: 'Please provide all fields' });
-  }
-
-  const newSharing = new Sharing(sharing);
   try {
-    await newSharing.save();
-    res.status(200).json({ succes: true, data: newSharing });
+    let imageUrl = req.body.image; // Si image envoyée en simple URL (texte)
+
+    // Si un fichier image a été uploadé depuis un formulaire
+    if (req.file) {
+      const result = await cloudinary.uploader.upload(req.file.path, {
+        folder: 'sharings', // Dossier sur Cloudinary
+      });
+      imageUrl = result.secure_url; // URL finale de Cloudinary
+      fs.unlinkSync(req.file.path); // Supprime le fichier temporaire local
+    }
+
+    // Vérifie les champs obligatoires
+    if (!req.body.name || !req.body.sentence || !req.body.sharingText) {
+      return res
+        .status(400)
+        .json({ success: false, message: 'Please provide all fields' });
+    }
+
+    // Enregistre en base MongoDB
+    const newSharing = await Sharing.create({
+      name: req.body.name,
+      sentence: req.body.sentence,
+      sharingText: req.body.sharingText,
+      image: imageUrl,
+    });
+
+    res.status(200).json({ success: true, data: newSharing });
   } catch (error) {
-    console.error('Error in Create product:', error.message);
-    res.status(400).json({ success: false, message: 'Server Error' });
+    console.error('Error in Create Sharing:', error.message);
+    res.status(500).json({ success: false, message: 'Server Error' });
   }
 };
 

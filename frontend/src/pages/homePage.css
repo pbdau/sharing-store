@@ -178,7 +178,7 @@
   font-size: 0.8rem; /* Votre dernier ajustement */
 
   padding-top: 5px;
-  text-align: justify;
+  /* text-align: justify; */
   line-height: 1.3; /* Votre dernier ajustement */
 
   color: #4a4a4a;
@@ -187,7 +187,7 @@
   /* border-radius: 5px; */
   display: block; /* Assure un comportement de bloc normal */
   /* RÉACTIVATION : Essentiel pour gérer le contenu dans la hauteur fixe de 215px */
-  /* overflow-y: auto; */
+  overflow: hidden;
   border-top: 1px dashed #e0e0e0;
 }
 

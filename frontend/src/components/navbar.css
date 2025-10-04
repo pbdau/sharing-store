@@ -23,6 +23,13 @@ section.navbar.logo {
   color: #f5f5f5;
   user-select: none;
   box-shadow: 0 0 10px #d4af37;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 .nav-logo a {

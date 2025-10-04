@@ -14,6 +14,14 @@ export default function CreatePage() {
     event.preventDefault(); // Empêche le rechargement de la page
     const file = event.target.image.files[0]; // récupère le fichier
 
+    if (file) {
+      const maxSize = 15 * 1024 * 1024; // 15 Mo en octets
+      if (file.size > maxSize) {
+        alert('Fichier trop volumineux (max 15 Mo)');
+        return;
+      }
+    }
+
     const formData = new FormData();
     formData.append('name', event.target.name.value);
     formData.append('sentence', event.target.sentence.value);
@@ -41,6 +49,7 @@ export default function CreatePage() {
       alert('Impossible de se connecter au serveur.');
     }
   }
+
   // JSX du formulaire affiché à l’écran
   return (
     <section className="createpage-container">

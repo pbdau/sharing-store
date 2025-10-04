@@ -13,6 +13,6 @@ const storage = multer.diskStorage({
 });
 
 // Middleware Multer à utiliser dans les routes
-const upload = multer({ storage });
+const upload = multer({ storage, limits: { fileSize: 10 * 1024 * 1024 } });
 
 export default upload;

@@ -1,4 +1,4 @@
-import express, { text } from 'express';
+import express, { json, text } from 'express';
 import { connectDB } from './config/db.js';
 import dotenv from 'dotenv';
 import cors from 'cors';
@@ -15,9 +15,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors()); // ! à changer en production !
-
-app.use(express.json({ limit: '15mb' })); // aloow us to accept JSON data in the req.body
-app.use(express.urlencoded({ limit: '15mb', extended: true }));
+app.use(express.json());
 
 app.use('/api/sharings', sharingRoutes); // accès à toutes les routes
 

@@ -28,41 +28,6 @@ export const getSharing = async (req, res) => {
   }
 };
 
-// export const createSharing = async (req, res) => {
-//   const sharing = req.body; // user will send this data
-
-//   // ✅ Si un fichier image a été uploadé via Multer
-//   if (req.file) {
-//     const result = await cloudinary.uploader.upload(req.file.path, {
-//       folder: 'sharings',
-//     });
-//     imageUrl = result.secure_url; // Remplace l'URL envoyée par celle de Cloudinary
-
-//     // Supprime le fichier temporaire sur le serveur
-//     fs.unlinkSync(req.file.path);
-//   }
-
-//   if (
-//     !sharing.name ||
-//     !sharing.sentence ||
-//     !sharing.sharingText ||
-//     !sharing.image
-//   ) {
-//     return res
-//       .status(400)
-//       .json({ succes: false, message: 'Please provide all fields' });
-//   }
-
-//   const newSharing = new Sharing(sharing);
-//   try {
-//     await newSharing.save();
-//     res.status(200).json({ succes: true, data: newSharing });
-//   } catch (error) {
-//     console.error('Error in Create product:', error.message);
-//     res.status(400).json({ success: false, message: 'Server Error' });
-//   }
-// };
-
 export const createSharing = async (req, res) => {
   try {
     let imageUrl = req.body.image; // Si image envoyée en simple URL (texte)

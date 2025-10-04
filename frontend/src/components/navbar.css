@@ -1,20 +1,6 @@
-/* section.navbar {
-  border: 1px solid;
-  display: flex;
-  justify-content: space-between;
-}
-
-section.navbar.logo {
-  font-size: 3rem;
-}
-
-.icon {
-  font-size: 2rem;
-} */
-
 .retro-navbar {
   background-color: #0a2342; /* bleu marine foncé */
-  border: 3px solid #d4af37; /* doré */
+  /* border: 3px solid #d4af37; doré */
   padding: 10px 20px;
   display: flex;
   justify-content: space-between;

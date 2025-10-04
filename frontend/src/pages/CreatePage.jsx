@@ -10,18 +10,6 @@ export default function CreatePage() {
   const [imageDataUrl, setImageDataUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Gère le chargement d’une image locale via un input type file (non utilisé ici)
-  // function handleImageUpload(event) {
-  //   const file = event.target.files[0]; // Récupère le fichier sélectionné
-  //   if (file) {
-  //     const reader = new FileReader(); // Crée un lecteur de fichier
-  //     reader.onloadend = () => {
-  //       setImageDataUrl(reader.result); // Sauvegarde la data URL de l’image
-  //     };
-  //     reader.readAsDataURL(file); // Lit le fichier en data URL
-  //   }
-  // }
-
   async function handleAddSharing(event) {
     event.preventDefault(); // Empêche le rechargement de la page
     const file = event.target.image.files[0]; // récupère le fichier
@@ -42,6 +30,7 @@ export default function CreatePage() {
 
       if (result.success) {
         alert('Sharing ajouté !');
+        navigate('/'); // redirige vers homepage
       } else {
         // Erreur renvoyée par le backend (ex: champs manquants)
         alert('Erreur: ' + result.message);

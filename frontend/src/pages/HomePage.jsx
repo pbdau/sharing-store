@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './homePage.css';
 import mockSharings from '../../mock/mocksharing';
+import html2canvas from 'html2canvas';
 
 export default function HomePage() {
   // const [sharings, setSharings] = useState(mockSharings);
@@ -46,10 +47,41 @@ export default function HomePage() {
     });
   }
 
+  const handleDownload = async (share) => {
+    const card = document.getElementById(`card-${share._id}`);
+    if (!card) return console.error('Carte non trouvée');
+
+    // ✅ Capture de la carte
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff', // Fond blanc évite transparence
+    });
+
+    // ✅ Recadrer le canvas à la taille exacte du bloc
+    const cardWidth = card.offsetWidth;
+    const cardHeight = card.offsetHeight;
+
+    const croppedCanvas = document.createElement('canvas');
+    const ctx = croppedCanvas.getContext('2d');
+
+    croppedCanvas.width = cardWidth * 2; // *2 car scale:2
+    croppedCanvas.height = cardHeight * 2;
+
+    ctx.drawImage(canvas, 0, 0, croppedCanvas.width, croppedCanvas.height);
+
+    // ✅ Télécharger
+    const dataURL = croppedCanvas.toDataURL('image/jpeg', 0.95);
+    const link = document.createElement('a');
+    link.href = dataURL;
+    link.download = `${share.name || 'sharing'}.jpg`;
+    link.click();
+  };
+
   const sharingList = sharings.map((share, index) => {
     return (
       <section className="sharing-card" key={index}>
-        <section className="sharing-block">
+        <section className="sharing-block" id={`card-${share._id}`}>
           <p className="sharing-title">TENY SOA SAKAFO</p>
           <div className="sharing-infos">
             <span className="sharing-day">Alatsinainy 2A</span>
@@ -66,8 +98,9 @@ export default function HomePage() {
         <div className="sharing-buttons">
           <button onClick={() => deleteSharing(share._id)}>Supprimer</button>
           <Link to={`eddiv${share._id}`}>
-            <button>Modifier</button>
+            <button onClick={() => updateSharing(share._id)}>Modifier</button>
           </Link>
+          <button onClick={() => handleDownload(share)}>Télécharger</button>
         </div>
       </section>
     );

@@ -150,7 +150,7 @@
 /* Conteneur de l'Image */
 .image-container {
   /* HAUTEUR CONSERVÉE */
-  /* max-height: 400px; */
+  max-height: 400px;
   flex-shrink: 0;
 
   border: none;

@@ -29,7 +29,7 @@ export default function CreatePage() {
     formData.append('image', file); // fichier uploadé
 
     try {
-      const response = await fetch('http://localhost:5000/api/sharings/', {
+      const response = await fetch('https://sharing-store.onrender.com/api/sharings/', {
         method: 'POST',
         body: formData, // ⚠️ PAS de JSON.stringify
       });

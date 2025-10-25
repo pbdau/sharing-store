@@ -18,7 +18,7 @@ export default function EditPage() {
 
   async function fetchSharing() {
     try {
-      const res = await fetch(`http://localhost:5000/api/sharings/${id}`);
+      const res = await fetch(`https://sharing-store.onrender.com/api/sharings/${id}`);
       const data = await res.json();
       console.log(data);
       //Remplissage du form avec les données existantes
@@ -48,7 +48,7 @@ export default function EditPage() {
     event.preventDefault();
 
     try {
-      const res = await fetch(`http://localhost:5000/api/sharings/${id}`, {
+      const res = await fetch(`https://sharing-store.onrender.com/api/sharings/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(sharing),

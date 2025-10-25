@@ -10,7 +10,7 @@ export default function HomePage() {
 
   async function fetchSharings() {
     try {
-      const res = await fetch('http://localhost:5000/api/sharings');
+      const res = await fetch('https://sharing-store.onrender.com/api/sharings');
       const response = await res.json();
       console.log('Réponse de backend: ', response.data);
       setSharings(response.data);
@@ -26,7 +26,7 @@ export default function HomePage() {
 
   async function deleteSharing(id) {
     try {
-      const res = await fetch(`http://localhost:5000/api/sharings/${id}`, {
+      const res = await fetch(`https://sharing-store.onrender.com/api/sharings/${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
@@ -40,7 +40,7 @@ export default function HomePage() {
   }
 
   async function updateSharing(id) {
-    const res = await fetch(`http://localhost:5000/api/sharings/${id}`, {
+    const res = await fetch(`https://sharing-store.onrender.com/api/sharings/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(ed),
